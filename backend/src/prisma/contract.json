@@ -4,12 +4,68 @@
   "target": "postgres",
   "profileHash": "920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7",
   "roots": {
-    "Post": {
-      "model": "Post",
+    "attendance_logs": {
+      "model": "AttendanceLogs",
       "namespace": "public"
     },
-    "User": {
-      "model": "User",
+    "audit_logs": {
+      "model": "AuditLogs",
+      "namespace": "public"
+    },
+    "dispute_messages": {
+      "model": "DisputeMessages",
+      "namespace": "public"
+    },
+    "disputes_ratings": {
+      "model": "DisputesRatings",
+      "namespace": "public"
+    },
+    "employer_profiles": {
+      "model": "EmployerProfiles",
+      "namespace": "public"
+    },
+    "fcm_tokens": {
+      "model": "FcmTokens",
+      "namespace": "public"
+    },
+    "group_hiring_requests": {
+      "model": "GroupHiringRequests",
+      "namespace": "public"
+    },
+    "job_applications": {
+      "model": "JobApplications",
+      "namespace": "public"
+    },
+    "jobs": {
+      "model": "Jobs",
+      "namespace": "public"
+    },
+    "notifications": {
+      "model": "Notifications",
+      "namespace": "public"
+    },
+    "reports": {
+      "model": "Reports",
+      "namespace": "public"
+    },
+    "toli_members": {
+      "model": "ToliMembers",
+      "namespace": "public"
+    },
+    "tolis": {
+      "model": "Tolis",
+      "namespace": "public"
+    },
+    "users": {
+      "model": "Users",
+      "namespace": "public"
+    },
+    "wage_passbook": {
+      "model": "WagePassbook",
+      "namespace": "public"
+    },
+    "worker_profiles": {
+      "model": "WorkerProfiles",
       "namespace": "public"
     }
   },
@@ -17,16 +73,417 @@
     "namespaces": {
       "public": {
         "models": {
-          "Post": {
+          "AttendanceLogs": {
             "fields": {
-              "authorId": {
+              "attendanceId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "checkInTime": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "checkOutTime": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "eveningOtpAttempts": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
-              "content": {
+              "eveningOtpHash": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "jobId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "morningOtpAttempts": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "morningOtpHash": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "otpExpiresAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "status": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "attendance_status"
+                  }
+                }
+              },
+              "workerId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "disputesRatings": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "attendanceId"
+                  ],
+                  "targetFields": [
+                    "attendanceId"
+                  ]
+                },
+                "to": {
+                  "model": "DisputesRatings",
+                  "namespace": "public"
+                }
+              },
+              "job": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "jobId"
+                  ],
+                  "targetFields": [
+                    "jobId"
+                  ]
+                },
+                "to": {
+                  "model": "Jobs",
+                  "namespace": "public"
+                }
+              },
+              "wagePassbooks": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "attendanceId"
+                  ],
+                  "targetFields": [
+                    "attendanceId"
+                  ]
+                },
+                "to": {
+                  "model": "WagePassbook",
+                  "namespace": "public"
+                }
+              },
+              "worker": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "workerId"
+                  ],
+                  "targetFields": [
+                    "workerId"
+                  ]
+                },
+                "to": {
+                  "model": "WorkerProfiles",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "attendanceId": {
+                  "column": "attendance_id"
+                },
+                "checkInTime": {
+                  "column": "check_in_time"
+                },
+                "checkOutTime": {
+                  "column": "check_out_time"
+                },
+                "eveningOtpAttempts": {
+                  "column": "evening_otp_attempts"
+                },
+                "eveningOtpHash": {
+                  "column": "evening_otp_hash"
+                },
+                "jobId": {
+                  "column": "job_id"
+                },
+                "morningOtpAttempts": {
+                  "column": "morning_otp_attempts"
+                },
+                "morningOtpHash": {
+                  "column": "morning_otp_hash"
+                },
+                "otpExpiresAt": {
+                  "column": "otp_expires_at"
+                },
+                "status": {
+                  "column": "status"
+                },
+                "workerId": {
+                  "column": "worker_id"
+                }
+              },
+              "namespaceId": "public",
+              "table": "attendance_logs"
+            }
+          },
+          "AuditLogs": {
+            "fields": {
+              "action": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "actorId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "auditLogId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "reason": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "targetId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "actor": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "actorId"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "Users",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "action": {
+                  "column": "action"
+                },
+                "actorId": {
+                  "column": "actor_id"
+                },
+                "auditLogId": {
+                  "column": "audit_log_id"
+                },
+                "createdAt": {
+                  "column": "created_at"
+                },
+                "reason": {
+                  "column": "reason"
+                },
+                "targetId": {
+                  "column": "target_id"
+                }
+              },
+              "namespaceId": "public",
+              "table": "audit_logs"
+            }
+          },
+          "DisputeMessages": {
+            "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "disputeId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "disputeMessageId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "message": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "photoPath": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "senderId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "dispute": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "disputeId"
+                  ],
+                  "targetFields": [
+                    "recordId"
+                  ]
+                },
+                "to": {
+                  "model": "DisputesRatings",
+                  "namespace": "public"
+                }
+              },
+              "sender": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "senderId"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "Users",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "createdAt": {
+                  "column": "created_at"
+                },
+                "disputeId": {
+                  "column": "dispute_id"
+                },
+                "disputeMessageId": {
+                  "column": "dispute_message_id"
+                },
+                "message": {
+                  "column": "message"
+                },
+                "photoPath": {
+                  "column": "photo_path"
+                },
+                "senderId": {
+                  "column": "sender_id"
+                }
+              },
+              "namespaceId": "public",
+              "table": "dispute_messages"
+            }
+          },
+          "DisputesRatings": {
+            "fields": {
+              "adminNotes": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "attendanceId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "comment": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
@@ -36,18 +493,817 @@
               "createdAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-date@1",
+                  "codecId": "pg/timestamp-date@1",
                   "kind": "scalar",
                   "typeParams": {
                     "precision": 3
                   }
                 }
               },
-              "id": {
+              "disputeReason": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "jobId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "ledgerId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "raisedById": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "ratingScore": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "ratingTags": {
+                "many": {
+                  "elementNullable": true
+                },
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "recordId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "recordType": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "record_type"
+                  }
+                }
+              },
+              "resolutionStatus": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "resolution_status"
+                  }
+                }
+              },
+              "targetUserId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "attendance": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "attendanceId"
+                  ],
+                  "targetFields": [
+                    "attendanceId"
+                  ]
+                },
+                "to": {
+                  "model": "AttendanceLogs",
+                  "namespace": "public"
+                }
+              },
+              "disputeMessages": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "recordId"
+                  ],
+                  "targetFields": [
+                    "disputeId"
+                  ]
+                },
+                "to": {
+                  "model": "DisputeMessages",
+                  "namespace": "public"
+                }
+              },
+              "job": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "jobId"
+                  ],
+                  "targetFields": [
+                    "jobId"
+                  ]
+                },
+                "to": {
+                  "model": "Jobs",
+                  "namespace": "public"
+                }
+              },
+              "ledger": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "ledgerId"
+                  ],
+                  "targetFields": [
+                    "ledgerId"
+                  ]
+                },
+                "to": {
+                  "model": "WagePassbook",
+                  "namespace": "public"
+                }
+              },
+              "raisedBy": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "raisedById"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "Users",
+                  "namespace": "public"
+                }
+              },
+              "targetUser": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "targetUserId"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "Users",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "adminNotes": {
+                  "column": "admin_notes"
+                },
+                "attendanceId": {
+                  "column": "attendance_id"
+                },
+                "comment": {
+                  "column": "comment"
+                },
+                "createdAt": {
+                  "column": "created_at"
+                },
+                "disputeReason": {
+                  "column": "dispute_reason"
+                },
+                "jobId": {
+                  "column": "job_id"
+                },
+                "ledgerId": {
+                  "column": "ledger_id"
+                },
+                "raisedById": {
+                  "column": "raised_by_id"
+                },
+                "ratingScore": {
+                  "column": "rating_score"
+                },
+                "ratingTags": {
+                  "column": "rating_tags"
+                },
+                "recordId": {
+                  "column": "record_id"
+                },
+                "recordType": {
+                  "column": "record_type"
+                },
+                "resolutionStatus": {
+                  "column": "resolution_status"
+                },
+                "targetUserId": {
+                  "column": "target_user_id"
+                }
+              },
+              "namespaceId": "public",
+              "table": "disputes_ratings"
+            }
+          },
+          "EmployerProfiles": {
+            "fields": {
+              "address": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "avgRating": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/numeric-bignumber@1",
+                  "kind": "scalar"
+                }
+              },
+              "businessOrName": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "businessProofUrl": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "employerId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "employerType": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "employer_type"
+                  }
+                }
+              },
+              "idProofUrl": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "rejectionReason": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "trustBadgeStatus": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "trust_badge_status"
+                  }
+                }
+              }
+            },
+            "relations": {
+              "employer": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "employerId"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "Users",
+                  "namespace": "public"
+                }
+              },
+              "groupHiringRequests": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "employerId"
+                  ],
+                  "targetFields": [
+                    "employerId"
+                  ]
+                },
+                "to": {
+                  "model": "GroupHiringRequests",
+                  "namespace": "public"
+                }
+              },
+              "jobs": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "employerId"
+                  ],
+                  "targetFields": [
+                    "employerId"
+                  ]
+                },
+                "to": {
+                  "model": "Jobs",
+                  "namespace": "public"
+                }
+              },
+              "wagePassbooks": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "employerId"
+                  ],
+                  "targetFields": [
+                    "employerId"
+                  ]
+                },
+                "to": {
+                  "model": "WagePassbook",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "address": {
+                  "column": "address"
+                },
+                "avgRating": {
+                  "column": "avg_rating"
+                },
+                "businessOrName": {
+                  "column": "business_or_name"
+                },
+                "businessProofUrl": {
+                  "column": "business_proof_url"
+                },
+                "employerId": {
+                  "column": "employer_id"
+                },
+                "employerType": {
+                  "column": "employer_type"
+                },
+                "idProofUrl": {
+                  "column": "id_proof_url"
+                },
+                "rejectionReason": {
+                  "column": "rejection_reason"
+                },
+                "trustBadgeStatus": {
+                  "column": "trust_badge_status"
+                }
+              },
+              "namespaceId": "public",
+              "table": "employer_profiles"
+            }
+          },
+          "FcmTokens": {
+            "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "token": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "tokenId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "userId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "user": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "Users",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "createdAt": {
+                  "column": "created_at"
+                },
+                "token": {
+                  "column": "token"
+                },
+                "tokenId": {
+                  "column": "token_id"
+                },
+                "userId": {
+                  "column": "user_id"
+                }
+              },
+              "namespaceId": "public",
+              "table": "fcm_tokens"
+            }
+          },
+          "GroupHiringRequests": {
+            "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "employerId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "groupRequestId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "jobId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "requestStatus": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "group_request_status"
+                  }
+                }
+              },
+              "toliId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "workersRequired": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
                   "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "employer": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "employerId"
+                  ],
+                  "targetFields": [
+                    "employerId"
+                  ]
+                },
+                "to": {
+                  "model": "EmployerProfiles",
+                  "namespace": "public"
+                }
+              },
+              "job": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "jobId"
+                  ],
+                  "targetFields": [
+                    "jobId"
+                  ]
+                },
+                "to": {
+                  "model": "Jobs",
+                  "namespace": "public"
+                }
+              },
+              "toli": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "toliId"
+                  ],
+                  "targetFields": [
+                    "toliId"
+                  ]
+                },
+                "to": {
+                  "model": "Tolis",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "createdAt": {
+                  "column": "created_at"
+                },
+                "employerId": {
+                  "column": "employer_id"
+                },
+                "groupRequestId": {
+                  "column": "group_request_id"
+                },
+                "jobId": {
+                  "column": "job_id"
+                },
+                "requestStatus": {
+                  "column": "request_status"
+                },
+                "toliId": {
+                  "column": "toli_id"
+                },
+                "workersRequired": {
+                  "column": "workers_required"
+                }
+              },
+              "namespaceId": "public",
+              "table": "group_hiring_requests"
+            }
+          },
+          "JobApplications": {
+            "fields": {
+              "applicationId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "appliedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "jobId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "status": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "application_status"
+                  }
+                }
+              },
+              "toliId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "workerId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "job": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "jobId"
+                  ],
+                  "targetFields": [
+                    "jobId"
+                  ]
+                },
+                "to": {
+                  "model": "Jobs",
+                  "namespace": "public"
+                }
+              },
+              "toli": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "toliId"
+                  ],
+                  "targetFields": [
+                    "toliId"
+                  ]
+                },
+                "to": {
+                  "model": "Tolis",
+                  "namespace": "public"
+                }
+              },
+              "worker": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "workerId"
+                  ],
+                  "targetFields": [
+                    "workerId"
+                  ]
+                },
+                "to": {
+                  "model": "WorkerProfiles",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "applicationId": {
+                  "column": "application_id"
+                },
+                "appliedAt": {
+                  "column": "applied_at"
+                },
+                "jobId": {
+                  "column": "job_id"
+                },
+                "status": {
+                  "column": "status"
+                },
+                "toliId": {
+                  "column": "toli_id"
+                },
+                "workerId": {
+                  "column": "worker_id"
+                }
+              },
+              "namespaceId": "public",
+              "table": "job_applications"
+            }
+          },
+          "Jobs": {
+            "fields": {
+              "address": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "description": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "employerId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "jobId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "latitude": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/float8@1",
+                  "kind": "scalar"
+                }
+              },
+              "longitude": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/float8@1",
+                  "kind": "scalar"
+                }
+              },
+              "skillRequired": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "startTime": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/time-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "status": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "job_status"
+                  }
                 }
               },
               "title": {
@@ -57,10 +1313,310 @@
                   "kind": "scalar"
                 }
               },
-              "updatedAt": {
+              "wagePerDay": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-date@1",
+                  "codecId": "pg/numeric-bignumber@1",
+                  "kind": "scalar"
+                }
+              },
+              "workDate": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "workersNeeded": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "attendanceLogs": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "jobId"
+                  ],
+                  "targetFields": [
+                    "jobId"
+                  ]
+                },
+                "to": {
+                  "model": "AttendanceLogs",
+                  "namespace": "public"
+                }
+              },
+              "disputesRatings": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "jobId"
+                  ],
+                  "targetFields": [
+                    "jobId"
+                  ]
+                },
+                "to": {
+                  "model": "DisputesRatings",
+                  "namespace": "public"
+                }
+              },
+              "employer": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "employerId"
+                  ],
+                  "targetFields": [
+                    "employerId"
+                  ]
+                },
+                "to": {
+                  "model": "EmployerProfiles",
+                  "namespace": "public"
+                }
+              },
+              "groupHiringRequests": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "jobId"
+                  ],
+                  "targetFields": [
+                    "jobId"
+                  ]
+                },
+                "to": {
+                  "model": "GroupHiringRequests",
+                  "namespace": "public"
+                }
+              },
+              "jobApplications": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "jobId"
+                  ],
+                  "targetFields": [
+                    "jobId"
+                  ]
+                },
+                "to": {
+                  "model": "JobApplications",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "address": {
+                  "column": "address"
+                },
+                "createdAt": {
+                  "column": "created_at"
+                },
+                "description": {
+                  "column": "description"
+                },
+                "employerId": {
+                  "column": "employer_id"
+                },
+                "jobId": {
+                  "column": "job_id"
+                },
+                "latitude": {
+                  "column": "latitude"
+                },
+                "longitude": {
+                  "column": "longitude"
+                },
+                "skillRequired": {
+                  "column": "skill_required"
+                },
+                "startTime": {
+                  "column": "start_time"
+                },
+                "status": {
+                  "column": "status"
+                },
+                "title": {
+                  "column": "title"
+                },
+                "wagePerDay": {
+                  "column": "wage_per_day"
+                },
+                "workDate": {
+                  "column": "work_date"
+                },
+                "workersNeeded": {
+                  "column": "workers_needed"
+                }
+              },
+              "namespaceId": "public",
+              "table": "jobs"
+            }
+          },
+          "Notifications": {
+            "fields": {
+              "channel": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "notification_channel"
+                  }
+                }
+              },
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "deliveryStatus": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "isRead": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "message": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "notificationId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "userId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "user": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "Users",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "channel": {
+                  "column": "channel"
+                },
+                "createdAt": {
+                  "column": "created_at"
+                },
+                "deliveryStatus": {
+                  "column": "delivery_status"
+                },
+                "isRead": {
+                  "column": "is_read"
+                },
+                "message": {
+                  "column": "message"
+                },
+                "notificationId": {
+                  "column": "notification_id"
+                },
+                "userId": {
+                  "column": "user_id"
+                }
+              },
+              "namespaceId": "public",
+              "table": "notifications"
+            }
+          },
+          "Reports": {
+            "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "details": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "reason": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "reportId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "reportedId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "reporterId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "resolvedAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamp-date@1",
                   "kind": "scalar",
                   "typeParams": {
                     "precision": 3
@@ -69,139 +1625,1094 @@
               }
             },
             "relations": {
-              "author": {
+              "reported": {
                 "cardinality": "N:1",
                 "nullable": false,
                 "on": {
                   "localFields": [
-                    "authorId"
+                    "reportedId"
                   ],
                   "targetFields": [
-                    "id"
+                    "userId"
                   ]
                 },
                 "to": {
-                  "model": "User",
+                  "model": "Users",
+                  "namespace": "public"
+                }
+              },
+              "reporter": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "reporterId"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "Users",
                   "namespace": "public"
                 }
               }
             },
             "storage": {
               "fields": {
-                "authorId": {
-                  "column": "authorId"
-                },
-                "content": {
-                  "column": "content"
-                },
                 "createdAt": {
-                  "column": "createdAt"
+                  "column": "created_at"
                 },
-                "id": {
-                  "column": "id"
+                "details": {
+                  "column": "details"
                 },
-                "title": {
-                  "column": "title"
+                "reason": {
+                  "column": "reason"
                 },
-                "updatedAt": {
-                  "column": "updatedAt"
+                "reportId": {
+                  "column": "report_id"
+                },
+                "reportedId": {
+                  "column": "reported_id"
+                },
+                "reporterId": {
+                  "column": "reporter_id"
+                },
+                "resolvedAt": {
+                  "column": "resolved_at"
                 }
               },
               "namespaceId": "public",
-              "table": "Post"
+              "table": "reports"
             }
           },
-          "User": {
+          "ToliMembers": {
             "fields": {
-              "createdAt": {
-                "nullable": false,
+              "joinedAt": {
+                "nullable": true,
                 "type": {
-                  "codecId": "pg/timestamptz-date@1",
+                  "codecId": "pg/timestamp-date@1",
                   "kind": "scalar",
                   "typeParams": {
                     "precision": 3
                   }
                 }
               },
-              "email": {
+              "membershipStatus": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "membership_status"
+                  }
+                }
+              },
+              "toliId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "toliMemberId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "workerId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "toli": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "toliId"
+                  ],
+                  "targetFields": [
+                    "toliId"
+                  ]
+                },
+                "to": {
+                  "model": "Tolis",
+                  "namespace": "public"
+                }
+              },
+              "worker": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "workerId"
+                  ],
+                  "targetFields": [
+                    "workerId"
+                  ]
+                },
+                "to": {
+                  "model": "WorkerProfiles",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "joinedAt": {
+                  "column": "joined_at"
+                },
+                "membershipStatus": {
+                  "column": "membership_status"
+                },
+                "toliId": {
+                  "column": "toli_id"
+                },
+                "toliMemberId": {
+                  "column": "toli_member_id"
+                },
+                "workerId": {
+                  "column": "worker_id"
+                }
+              },
+              "namespaceId": "public",
+              "table": "toli_members"
+            }
+          },
+          "Tolis": {
+            "fields": {
+              "area": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "description": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "latitude": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/float8@1",
+                  "kind": "scalar"
+                }
+              },
+              "leaderWorkerId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "longitude": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/float8@1",
+                  "kind": "scalar"
+                }
+              },
+              "memberLimit": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "primarySkill": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
-              "id": {
+              "status": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "toli_status"
+                  }
+                }
+              },
+              "toliId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "toliName": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "groupHiringRequests": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "toliId"
+                  ],
+                  "targetFields": [
+                    "toliId"
+                  ]
+                },
+                "to": {
+                  "model": "GroupHiringRequests",
+                  "namespace": "public"
+                }
+              },
+              "jobApplications": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "toliId"
+                  ],
+                  "targetFields": [
+                    "toliId"
+                  ]
+                },
+                "to": {
+                  "model": "JobApplications",
+                  "namespace": "public"
+                }
+              },
+              "leaderWorker": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "leaderWorkerId"
+                  ],
+                  "targetFields": [
+                    "workerId"
+                  ]
+                },
+                "to": {
+                  "model": "WorkerProfiles",
+                  "namespace": "public"
+                }
+              },
+              "toliMembers": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "toliId"
+                  ],
+                  "targetFields": [
+                    "toliId"
+                  ]
+                },
+                "to": {
+                  "model": "ToliMembers",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "area": {
+                  "column": "area"
+                },
+                "createdAt": {
+                  "column": "created_at"
+                },
+                "description": {
+                  "column": "description"
+                },
+                "latitude": {
+                  "column": "latitude"
+                },
+                "leaderWorkerId": {
+                  "column": "leader_worker_id"
+                },
+                "longitude": {
+                  "column": "longitude"
+                },
+                "memberLimit": {
+                  "column": "member_limit"
+                },
+                "primarySkill": {
+                  "column": "primary_skill"
+                },
+                "status": {
+                  "column": "status"
+                },
+                "toliId": {
+                  "column": "toli_id"
+                },
+                "toliName": {
+                  "column": "toli_name"
+                }
+              },
+              "namespaceId": "public",
+              "table": "tolis"
+            }
+          },
+          "Users": {
+            "fields": {
+              "accountStatus": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "account_status"
+                  }
+                }
+              },
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "isVerified": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "phoneNumber": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "preferredLang": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "language_code"
+                  }
+                }
+              },
+              "pushEnabled": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "role": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "user_role"
+                  }
+                }
+              },
+              "smsEnabled": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "supabaseUid": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "userId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "auditLogs": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "actorId"
+                  ]
+                },
+                "to": {
+                  "model": "AuditLogs",
+                  "namespace": "public"
+                }
+              },
+              "disputeMessages": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "senderId"
+                  ]
+                },
+                "to": {
+                  "model": "DisputeMessages",
+                  "namespace": "public"
+                }
+              },
+              "disputesRatings": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "raisedById"
+                  ]
+                },
+                "to": {
+                  "model": "DisputesRatings",
+                  "namespace": "public"
+                }
+              },
+              "disputesRatingsDisputesRatings": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "targetUserId"
+                  ]
+                },
+                "to": {
+                  "model": "DisputesRatings",
+                  "namespace": "public"
+                }
+              },
+              "employerProfiles": {
+                "cardinality": "1:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "employerId"
+                  ]
+                },
+                "to": {
+                  "model": "EmployerProfiles",
+                  "namespace": "public"
+                }
+              },
+              "fcmTokens": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "FcmTokens",
+                  "namespace": "public"
+                }
+              },
+              "notifications": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "Notifications",
+                  "namespace": "public"
+                }
+              },
+              "reports": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "reportedId"
+                  ]
+                },
+                "to": {
+                  "model": "Reports",
+                  "namespace": "public"
+                }
+              },
+              "reportsReports": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "reporterId"
+                  ]
+                },
+                "to": {
+                  "model": "Reports",
+                  "namespace": "public"
+                }
+              },
+              "workerProfiles": {
+                "cardinality": "1:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "workerId"
+                  ]
+                },
+                "to": {
+                  "model": "WorkerProfiles",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "accountStatus": {
+                  "column": "account_status"
+                },
+                "createdAt": {
+                  "column": "created_at"
+                },
+                "isVerified": {
+                  "column": "is_verified"
+                },
+                "phoneNumber": {
+                  "column": "phone_number"
+                },
+                "preferredLang": {
+                  "column": "preferred_lang"
+                },
+                "pushEnabled": {
+                  "column": "push_enabled"
+                },
+                "role": {
+                  "column": "role"
+                },
+                "smsEnabled": {
+                  "column": "sms_enabled"
+                },
+                "supabaseUid": {
+                  "column": "supabase_uid"
+                },
+                "userId": {
+                  "column": "user_id"
+                }
+              },
+              "namespaceId": "public",
+              "table": "users"
+            }
+          },
+          "WagePassbook": {
+            "fields": {
+              "amountInr": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/numeric-bignumber@1",
+                  "kind": "scalar"
+                }
+              },
+              "attendanceId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "correctsLedgerId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "employerId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "ledgerId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "note": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "paymentMode": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "payment_mode"
+                  }
+                }
+              },
+              "paymentStatus": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "payment_status"
+                  }
+                }
+              },
+              "recordedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "upiRefNo": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "workerId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "attendance": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "attendanceId"
+                  ],
+                  "targetFields": [
+                    "attendanceId"
+                  ]
+                },
+                "to": {
+                  "model": "AttendanceLogs",
+                  "namespace": "public"
+                }
+              },
+              "correctsLedger": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "correctsLedgerId"
+                  ],
+                  "targetFields": [
+                    "ledgerId"
+                  ]
+                },
+                "to": {
+                  "model": "WagePassbook",
+                  "namespace": "public"
+                }
+              },
+              "disputesRatings": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "ledgerId"
+                  ],
+                  "targetFields": [
+                    "ledgerId"
+                  ]
+                },
+                "to": {
+                  "model": "DisputesRatings",
+                  "namespace": "public"
+                }
+              },
+              "employer": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "employerId"
+                  ],
+                  "targetFields": [
+                    "employerId"
+                  ]
+                },
+                "to": {
+                  "model": "EmployerProfiles",
+                  "namespace": "public"
+                }
+              },
+              "wagePassbooks": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "ledgerId"
+                  ],
+                  "targetFields": [
+                    "correctsLedgerId"
+                  ]
+                },
+                "to": {
+                  "model": "WagePassbook",
+                  "namespace": "public"
+                }
+              },
+              "worker": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "workerId"
+                  ],
+                  "targetFields": [
+                    "workerId"
+                  ]
+                },
+                "to": {
+                  "model": "WorkerProfiles",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "amountInr": {
+                  "column": "amount_inr"
+                },
+                "attendanceId": {
+                  "column": "attendance_id"
+                },
+                "correctsLedgerId": {
+                  "column": "corrects_ledger_id"
+                },
+                "employerId": {
+                  "column": "employer_id"
+                },
+                "ledgerId": {
+                  "column": "ledger_id"
+                },
+                "note": {
+                  "column": "note"
+                },
+                "paymentMode": {
+                  "column": "payment_mode"
+                },
+                "paymentStatus": {
+                  "column": "payment_status"
+                },
+                "recordedAt": {
+                  "column": "recorded_at"
+                },
+                "upiRefNo": {
+                  "column": "upi_ref_no"
+                },
+                "workerId": {
+                  "column": "worker_id"
+                }
+              },
+              "namespaceId": "public",
+              "table": "wage_passbook"
+            }
+          },
+          "WorkerProfiles": {
+            "fields": {
+              "availabilityStatus": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/enum@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "typeName": "availability_status"
+                  }
+                }
+              },
+              "avgRating": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/numeric-bignumber@1",
+                  "kind": "scalar"
+                }
+              },
+              "dailyWageRate": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/numeric-bignumber@1",
+                  "kind": "scalar"
+                }
+              },
+              "experienceYears": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
-              "name": {
+              "fullName": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "latitude": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/float8@1",
+                  "kind": "scalar"
+                }
+              },
+              "longitude": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/float8@1",
+                  "kind": "scalar"
+                }
+              },
+              "photoUrl": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
-              "updatedAt": {
+              "primarySkill": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-date@1",
-                  "kind": "scalar",
-                  "typeParams": {
-                    "precision": 3
-                  }
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
                 }
               },
-              "username": {
+              "qrToken": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "skillTags": {
+                "many": {
+                  "elementNullable": true
+                },
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "upiId": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "workerId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
                   "kind": "scalar"
                 }
               }
             },
             "relations": {
-              "posts": {
+              "attendanceLogs": {
                 "cardinality": "1:N",
                 "on": {
                   "localFields": [
-                    "id"
+                    "workerId"
                   ],
                   "targetFields": [
-                    "authorId"
+                    "workerId"
                   ]
                 },
                 "to": {
-                  "model": "Post",
+                  "model": "AttendanceLogs",
+                  "namespace": "public"
+                }
+              },
+              "jobApplications": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "workerId"
+                  ],
+                  "targetFields": [
+                    "workerId"
+                  ]
+                },
+                "to": {
+                  "model": "JobApplications",
+                  "namespace": "public"
+                }
+              },
+              "toliMembers": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "workerId"
+                  ],
+                  "targetFields": [
+                    "workerId"
+                  ]
+                },
+                "to": {
+                  "model": "ToliMembers",
+                  "namespace": "public"
+                }
+              },
+              "tolis": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "workerId"
+                  ],
+                  "targetFields": [
+                    "leaderWorkerId"
+                  ]
+                },
+                "to": {
+                  "model": "Tolis",
+                  "namespace": "public"
+                }
+              },
+              "wagePassbooks": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "workerId"
+                  ],
+                  "targetFields": [
+                    "workerId"
+                  ]
+                },
+                "to": {
+                  "model": "WagePassbook",
+                  "namespace": "public"
+                }
+              },
+              "worker": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "workerId"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "Users",
                   "namespace": "public"
                 }
               }
             },
             "storage": {
               "fields": {
-                "createdAt": {
-                  "column": "createdAt"
+                "availabilityStatus": {
+                  "column": "availability_status"
                 },
-                "email": {
-                  "column": "email"
+                "avgRating": {
+                  "column": "avg_rating"
                 },
-                "id": {
-                  "column": "id"
+                "dailyWageRate": {
+                  "column": "daily_wage_rate"
                 },
-                "name": {
-                  "column": "name"
+                "experienceYears": {
+                  "column": "experience_years"
                 },
-                "updatedAt": {
-                  "column": "updatedAt"
+                "fullName": {
+                  "column": "full_name"
                 },
-                "username": {
-                  "column": "username"
+                "latitude": {
+                  "column": "latitude"
+                },
+                "longitude": {
+                  "column": "longitude"
+                },
+                "photoUrl": {
+                  "column": "photo_url"
+                },
+                "primarySkill": {
+                  "column": "primary_skill"
+                },
+                "qrToken": {
+                  "column": "qr_token"
+                },
+                "skillTags": {
+                  "column": "skill_tags"
+                },
+                "upiId": {
+                  "column": "upi_id"
+                },
+                "workerId": {
+                  "column": "worker_id"
                 }
               },
               "namespaceId": "public",
-              "table": "User"
+              "table": "worker_profiles"
             }
           }
         }
@@ -210,24 +2721,464 @@
   },
   "storage": {
     "namespaces": {
+      "extensions": {
+        "entries": {
+          "extension": {
+            "pg_stat_statements": {
+              "kind": "extension",
+              "name": "pg_stat_statements"
+            },
+            "pgcrypto": {
+              "kind": "extension",
+              "name": "pgcrypto"
+            },
+            "uuid-ossp": {
+              "kind": "extension",
+              "name": "uuid-ossp"
+            }
+          },
+          "table": {}
+        },
+        "id": "extensions",
+        "kind": "postgres-schema"
+      },
       "public": {
         "entries": {
+          "native_enum": {
+            "account_status": {
+              "kind": "postgres-enum",
+              "members": [
+                "ACTIVE",
+                "DISABLED"
+              ],
+              "typeName": "account_status"
+            },
+            "application_status": {
+              "kind": "postgres-enum",
+              "members": [
+                "APPLIED",
+                "OFFERED",
+                "DECLINED",
+                "ACCEPTED",
+                "REJECTED",
+                "WITHDRAWN"
+              ],
+              "typeName": "application_status"
+            },
+            "attendance_status": {
+              "kind": "postgres-enum",
+              "members": [
+                "PENDING",
+                "CHECKED_IN",
+                "COMPLETED"
+              ],
+              "typeName": "attendance_status"
+            },
+            "availability_status": {
+              "kind": "postgres-enum",
+              "members": [
+                "AVAILABLE",
+                "BUSY",
+                "UNAVAILABLE"
+              ],
+              "typeName": "availability_status"
+            },
+            "employer_type": {
+              "kind": "postgres-enum",
+              "members": [
+                "HOUSEHOLD",
+                "CONTRACTOR",
+                "INDUSTRY"
+              ],
+              "typeName": "employer_type"
+            },
+            "group_request_status": {
+              "kind": "postgres-enum",
+              "members": [
+                "PENDING",
+                "ACCEPTED",
+                "REJECTED"
+              ],
+              "typeName": "group_request_status"
+            },
+            "job_status": {
+              "kind": "postgres-enum",
+              "members": [
+                "OPEN",
+                "FILLED",
+                "CLOSED",
+                "COMPLETED",
+                "CANCELLED"
+              ],
+              "typeName": "job_status"
+            },
+            "language_code": {
+              "kind": "postgres-enum",
+              "members": [
+                "EN",
+                "HI",
+                "MR"
+              ],
+              "typeName": "language_code"
+            },
+            "membership_status": {
+              "kind": "postgres-enum",
+              "members": [
+                "PENDING",
+                "ACTIVE",
+                "REMOVED"
+              ],
+              "typeName": "membership_status"
+            },
+            "notification_channel": {
+              "kind": "postgres-enum",
+              "members": [
+                "PUSH",
+                "SMS"
+              ],
+              "typeName": "notification_channel"
+            },
+            "payment_mode": {
+              "kind": "postgres-enum",
+              "members": [
+                "UPI",
+                "CASH"
+              ],
+              "typeName": "payment_mode"
+            },
+            "payment_status": {
+              "kind": "postgres-enum",
+              "members": [
+                "PENDING_CONFIRMATION",
+                "CONFIRMED",
+                "DISPUTED"
+              ],
+              "typeName": "payment_status"
+            },
+            "record_type": {
+              "kind": "postgres-enum",
+              "members": [
+                "RATING",
+                "DISPUTE"
+              ],
+              "typeName": "record_type"
+            },
+            "resolution_status": {
+              "kind": "postgres-enum",
+              "members": [
+                "OPEN",
+                "UNDER_REVIEW",
+                "RESOLVED",
+                "REJECTED"
+              ],
+              "typeName": "resolution_status"
+            },
+            "toli_status": {
+              "kind": "postgres-enum",
+              "members": [
+                "ACTIVE",
+                "INACTIVE"
+              ],
+              "typeName": "toli_status"
+            },
+            "trust_badge_status": {
+              "kind": "postgres-enum",
+              "members": [
+                "PENDING",
+                "VERIFIED",
+                "REJECTED"
+              ],
+              "typeName": "trust_badge_status"
+            },
+            "user_role": {
+              "kind": "postgres-enum",
+              "members": [
+                "WORKER",
+                "EMPLOYER",
+                "ADMIN"
+              ],
+              "typeName": "user_role"
+            }
+          },
+          "rls": {
+            "attendance_logs": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "attendance_logs"
+            },
+            "audit_logs": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "audit_logs"
+            },
+            "dispute_messages": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "dispute_messages"
+            },
+            "disputes_ratings": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "disputes_ratings"
+            },
+            "employer_profiles": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "employer_profiles"
+            },
+            "fcm_tokens": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "fcm_tokens"
+            },
+            "group_hiring_requests": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "group_hiring_requests"
+            },
+            "job_applications": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "job_applications"
+            },
+            "jobs": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "jobs"
+            },
+            "notifications": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "notifications"
+            },
+            "reports": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "reports"
+            },
+            "toli_members": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "toli_members"
+            },
+            "tolis": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "tolis"
+            },
+            "users": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "users"
+            },
+            "wage_passbook": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "wage_passbook"
+            },
+            "worker_profiles": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "worker_profiles"
+            }
+          },
           "table": {
-            "Post": {
+            "attendance_logs": {
+              "checks": [
+                {
+                  "expression": "((evening_otp_attempts >= 0) AND (evening_otp_attempts <= 3))",
+                  "name": "attendance_logs_evening_otp_attempts_check"
+                },
+                {
+                  "expression": "((morning_otp_attempts >= 0) AND (morning_otp_attempts <= 3))",
+                  "name": "attendance_logs_morning_otp_attempts_check"
+                }
+              ],
               "columns": {
-                "authorId": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
+                "attendance_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
                   "nullable": false
                 },
-                "content": {
+                "check_in_time": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "check_out_time": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "evening_otp_attempts": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "kind": "literal",
+                    "value": 0
+                  },
+                  "nullable": false
+                },
+                "evening_otp_hash": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": true
                 },
-                "createdAt": {
-                  "codecId": "pg/timestamptz-date@1",
-                  "dataType": "pg/timestamptz",
+                "job_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "morning_otp_attempts": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "kind": "literal",
+                    "value": 0
+                  },
+                  "nullable": false
+                },
+                "morning_otp_hash": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "otp_expires_at": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "status": {
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
+                  "default": {
+                    "kind": "literal",
+                    "value": "PENDING"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "typeName": "attendance_status"
+                  },
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "AttendanceStatus",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "worker_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "unique": [
+                      "job_id",
+                      "worker_id"
+                    ]
+                  },
+                  "name": "attendance_logs_job_id_fkey",
+                  "source": {
+                    "columns": [
+                      "job_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "attendance_logs"
+                  },
+                  "target": {
+                    "columns": [
+                      "job_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "jobs"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "idx_attendance_worker"
+                  },
+                  "name": "attendance_logs_worker_id_fkey",
+                  "source": {
+                    "columns": [
+                      "worker_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "attendance_logs"
+                  },
+                  "target": {
+                    "columns": [
+                      "worker_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "worker_profiles"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "worker_id"
+                  ],
+                  "name": "idx_attendance_worker",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "attendance_id"
+                ],
+                "name": "attendance_logs_pkey"
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "job_id",
+                    "worker_id"
+                  ],
+                  "name": "uq_attendance_job_worker"
+                }
+              ]
+            },
+            "audit_logs": {
+              "columns": {
+                "action": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "actor_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "audit_log_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "created_at": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
                   "default": {
                     "expression": "now()",
                     "kind": "function"
@@ -237,24 +3188,1177 @@
                     "precision": 3
                   }
                 },
-                "id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
+                "reason": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "target_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "name": "audit_logs_actor_id_fkey",
+                  "source": {
+                    "columns": [
+                      "actor_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "audit_logs"
+                  },
+                  "target": {
+                    "columns": [
+                      "user_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "users"
+                  }
+                }
+              ],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "audit_log_id"
+                ],
+                "name": "audit_logs_pkey"
+              },
+              "uniques": []
+            },
+            "dispute_messages": {
+              "checks": [
+                {
+                  "expression": "((NULLIF(btrim(message), ''::text) IS NOT NULL) OR (NULLIF(btrim(photo_path), ''::text) IS NOT NULL))",
+                  "name": "dispute_message_has_content"
+                }
+              ],
+              "columns": {
+                "created_at": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
                   "default": {
-                    "expression": "autoincrement()",
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "dispute_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "dispute_message_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "default": {
+                    "expression": "gen_random_uuid()",
                     "kind": "function"
                   },
                   "nullable": false
+                },
+                "message": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "photo_path": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "sender_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "name": "dispute_messages_dispute_id_fkey",
+                  "source": {
+                    "columns": [
+                      "dispute_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "dispute_messages"
+                  },
+                  "target": {
+                    "columns": [
+                      "record_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "disputes_ratings"
+                  }
+                },
+                {
+                  "name": "dispute_messages_sender_id_fkey",
+                  "source": {
+                    "columns": [
+                      "sender_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "dispute_messages"
+                  },
+                  "target": {
+                    "columns": [
+                      "user_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "users"
+                  }
+                }
+              ],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "dispute_message_id"
+                ],
+                "name": "dispute_messages_pkey"
+              },
+              "uniques": []
+            },
+            "disputes_ratings": {
+              "checks": [
+                {
+                  "expression": "((rating_score >= 1) AND (rating_score <= 5))",
+                  "name": "disputes_ratings_rating_score_check"
+                },
+                {
+                  "expression": "(((record_type = 'RATING'::record_type) AND (rating_score IS NOT NULL)) OR ((record_type = 'DISPUTE'::record_type) AND (dispute_reason IS NOT NULL)))",
+                  "name": "rating_or_dispute_fields"
+                }
+              ],
+              "columns": {
+                "admin_notes": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "attendance_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": true
+                },
+                "comment": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "created_at": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "dispute_reason": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "job_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "ledger_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": true
+                },
+                "raised_by_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "rating_score": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
+                },
+                "rating_tags": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": []
+                  },
+                  "many": {
+                    "elementNullable": true
+                  },
+                  "nullable": false
+                },
+                "record_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "record_type": {
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
+                  "nullable": false,
+                  "typeParams": {
+                    "typeName": "record_type"
+                  },
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "RecordType",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "resolution_status": {
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
+                  "default": {
+                    "kind": "literal",
+                    "value": "OPEN"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "typeName": "resolution_status"
+                  },
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "ResolutionStatus",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "target_user_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "name": "disputes_ratings_attendance_id_fkey",
+                  "source": {
+                    "columns": [
+                      "attendance_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "disputes_ratings"
+                  },
+                  "target": {
+                    "columns": [
+                      "attendance_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "attendance_logs"
+                  }
+                },
+                {
+                  "index": {
+                    "unique": [
+                      "job_id",
+                      "raised_by_id",
+                      "target_user_id",
+                      "record_type"
+                    ]
+                  },
+                  "name": "disputes_ratings_job_id_fkey",
+                  "source": {
+                    "columns": [
+                      "job_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "disputes_ratings"
+                  },
+                  "target": {
+                    "columns": [
+                      "job_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "jobs"
+                  }
+                },
+                {
+                  "name": "disputes_ratings_ledger_id_fkey",
+                  "source": {
+                    "columns": [
+                      "ledger_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "disputes_ratings"
+                  },
+                  "target": {
+                    "columns": [
+                      "ledger_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "wage_passbook"
+                  }
+                },
+                {
+                  "name": "disputes_ratings_raised_by_id_fkey",
+                  "source": {
+                    "columns": [
+                      "raised_by_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "disputes_ratings"
+                  },
+                  "target": {
+                    "columns": [
+                      "user_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "users"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "idx_disputes_target_status"
+                  },
+                  "name": "disputes_ratings_target_user_id_fkey",
+                  "source": {
+                    "columns": [
+                      "target_user_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "disputes_ratings"
+                  },
+                  "target": {
+                    "columns": [
+                      "user_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "users"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "target_user_id",
+                    "resolution_status"
+                  ],
+                  "name": "idx_disputes_target_status",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "record_id"
+                ],
+                "name": "disputes_ratings_pkey"
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "job_id",
+                    "raised_by_id",
+                    "target_user_id",
+                    "record_type"
+                  ],
+                  "name": "uq_job_rater_target_record"
+                }
+              ]
+            },
+            "employer_profiles": {
+              "columns": {
+                "address": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "avg_rating": {
+                  "codecId": "pg/numeric-bignumber@1",
+                  "dataType": "pg/numeric",
+                  "default": {
+                    "kind": "literal",
+                    "value": "0"
+                  },
+                  "nullable": false
+                },
+                "business_or_name": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "business_proof_url": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "employer_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "employer_type": {
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
+                  "nullable": false,
+                  "typeParams": {
+                    "typeName": "employer_type"
+                  },
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "EmployerType",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "id_proof_url": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "rejection_reason": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "trust_badge_status": {
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
+                  "default": {
+                    "kind": "literal",
+                    "value": "PENDING"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "typeName": "trust_badge_status"
+                  },
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "TrustBadgeStatus",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "primaryKey": true
+                  },
+                  "name": "employer_profiles_employer_id_fkey",
+                  "source": {
+                    "columns": [
+                      "employer_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "employer_profiles"
+                  },
+                  "target": {
+                    "columns": [
+                      "user_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "users"
+                  }
+                }
+              ],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "employer_id"
+                ],
+                "name": "employer_profiles_pkey"
+              },
+              "uniques": []
+            },
+            "fcm_tokens": {
+              "columns": {
+                "created_at": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "token": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "token_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "user_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "idx_fcm_tokens_user"
+                  },
+                  "name": "fcm_tokens_user_id_fkey",
+                  "source": {
+                    "columns": [
+                      "user_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "fcm_tokens"
+                  },
+                  "target": {
+                    "columns": [
+                      "user_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "users"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "user_id"
+                  ],
+                  "name": "idx_fcm_tokens_user",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "token_id"
+                ],
+                "name": "fcm_tokens_pkey"
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "token"
+                  ],
+                  "name": "fcm_tokens_token_key"
+                }
+              ]
+            },
+            "group_hiring_requests": {
+              "checks": [
+                {
+                  "expression": "(workers_required >= 1)",
+                  "name": "group_hiring_requests_workers_required_check"
+                }
+              ],
+              "columns": {
+                "created_at": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "employer_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "group_request_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "job_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "request_status": {
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
+                  "default": {
+                    "kind": "literal",
+                    "value": "PENDING"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "typeName": "group_request_status"
+                  },
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "GroupRequestStatus",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "toli_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "workers_required": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "name": "group_hiring_requests_employer_id_fkey",
+                  "source": {
+                    "columns": [
+                      "employer_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "group_hiring_requests"
+                  },
+                  "target": {
+                    "columns": [
+                      "employer_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "employer_profiles"
+                  }
+                },
+                {
+                  "name": "group_hiring_requests_job_id_fkey",
+                  "source": {
+                    "columns": [
+                      "job_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "group_hiring_requests"
+                  },
+                  "target": {
+                    "columns": [
+                      "job_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "jobs"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "idx_group_requests_toli"
+                  },
+                  "name": "group_hiring_requests_toli_id_fkey",
+                  "source": {
+                    "columns": [
+                      "toli_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "group_hiring_requests"
+                  },
+                  "target": {
+                    "columns": [
+                      "toli_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "tolis"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "toli_id"
+                  ],
+                  "name": "idx_group_requests_toli",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "group_request_id"
+                ],
+                "name": "group_hiring_requests_pkey"
+              },
+              "uniques": []
+            },
+            "job_applications": {
+              "columns": {
+                "application_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "applied_at": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "job_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "status": {
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
+                  "default": {
+                    "kind": "literal",
+                    "value": "APPLIED"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "typeName": "application_status"
+                  },
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "ApplicationStatus",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "toli_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": true
+                },
+                "worker_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "unique": [
+                      "job_id",
+                      "worker_id"
+                    ]
+                  },
+                  "name": "job_applications_job_id_fkey",
+                  "source": {
+                    "columns": [
+                      "job_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "job_applications"
+                  },
+                  "target": {
+                    "columns": [
+                      "job_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "jobs"
+                  }
+                },
+                {
+                  "name": "job_applications_toli_id_fkey",
+                  "source": {
+                    "columns": [
+                      "toli_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "job_applications"
+                  },
+                  "target": {
+                    "columns": [
+                      "toli_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "tolis"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "idx_applications_worker"
+                  },
+                  "name": "job_applications_worker_id_fkey",
+                  "source": {
+                    "columns": [
+                      "worker_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "job_applications"
+                  },
+                  "target": {
+                    "columns": [
+                      "worker_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "worker_profiles"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "job_id",
+                    "status"
+                  ],
+                  "name": "idx_applications_job_status",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "worker_id"
+                  ],
+                  "name": "idx_applications_worker",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "application_id"
+                ],
+                "name": "job_applications_pkey"
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "job_id",
+                    "worker_id"
+                  ],
+                  "name": "uq_job_worker_application"
+                }
+              ]
+            },
+            "jobs": {
+              "checks": [
+                {
+                  "expression": "(wage_per_day >= (1)::numeric)",
+                  "name": "jobs_wage_per_day_check"
+                },
+                {
+                  "expression": "(workers_needed >= 1)",
+                  "name": "jobs_workers_needed_check"
+                }
+              ],
+              "columns": {
+                "address": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "created_at": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "description": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "employer_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "job_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "latitude": {
+                  "codecId": "pg/float8@1",
+                  "dataType": "pg/float8",
+                  "nullable": false
+                },
+                "longitude": {
+                  "codecId": "pg/float8@1",
+                  "dataType": "pg/float8",
+                  "nullable": false
+                },
+                "skill_required": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "start_time": {
+                  "codecId": "pg/time-string@1",
+                  "dataType": "pg/time",
+                  "nullable": false
+                },
+                "status": {
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
+                  "default": {
+                    "kind": "literal",
+                    "value": "OPEN"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "typeName": "job_status"
+                  },
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "JobStatus",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
                 },
                 "title": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
                 },
-                "updatedAt": {
-                  "codecId": "pg/timestamptz-date@1",
-                  "dataType": "pg/timestamptz",
+                "wage_per_day": {
+                  "codecId": "pg/numeric-bignumber@1",
+                  "dataType": "pg/numeric",
+                  "nullable": false
+                },
+                "work_date": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": false
+                },
+                "workers_needed": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "idx_jobs_employer"
+                  },
+                  "name": "jobs_employer_id_fkey",
+                  "source": {
+                    "columns": [
+                      "employer_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "jobs"
+                  },
+                  "target": {
+                    "columns": [
+                      "employer_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "employer_profiles"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "employer_id"
+                  ],
+                  "name": "idx_jobs_employer",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "skill_required"
+                  ],
+                  "name": "idx_jobs_skill",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "work_date",
+                    "status"
+                  ],
+                  "name": "idx_jobs_work_date_status",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "job_id"
+                ],
+                "name": "jobs_pkey"
+              },
+              "uniques": []
+            },
+            "notifications": {
+              "columns": {
+                "channel": {
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
                   "nullable": false,
+                  "typeParams": {
+                    "typeName": "notification_channel"
+                  },
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "NotificationChannel",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "created_at": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "delivery_status": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "is_read": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
+                "message": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "notification_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "user_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "idx_notifications_user_read"
+                  },
+                  "name": "notifications_user_id_fkey",
+                  "source": {
+                    "columns": [
+                      "user_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "notifications"
+                  },
+                  "target": {
+                    "columns": [
+                      "user_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "users"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "user_id",
+                    "is_read"
+                  ],
+                  "name": "idx_notifications_user_read",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "notification_id"
+                ],
+                "name": "notifications_pkey"
+              },
+              "uniques": []
+            },
+            "reports": {
+              "columns": {
+                "created_at": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "details": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "reason": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "report_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "reported_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "reporter_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "resolved_at": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": true,
                   "typeParams": {
                     "precision": 3
                   }
@@ -262,47 +4366,183 @@
               },
               "foreignKeys": [
                 {
-                  "index": {
-                    "name": "Post_authorId_idx_e47547ed"
-                  },
+                  "name": "reports_reported_id_fkey",
                   "source": {
                     "columns": [
-                      "authorId"
+                      "reported_id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Post"
+                    "tableName": "reports"
                   },
                   "target": {
                     "columns": [
-                      "id"
+                      "user_id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "User"
+                    "tableName": "users"
+                  }
+                },
+                {
+                  "name": "reports_reporter_id_fkey",
+                  "source": {
+                    "columns": [
+                      "reporter_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "reports"
+                  },
+                  "target": {
+                    "columns": [
+                      "user_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "users"
+                  }
+                }
+              ],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "report_id"
+                ],
+                "name": "reports_pkey"
+              },
+              "uniques": []
+            },
+            "toli_members": {
+              "columns": {
+                "joined_at": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "membership_status": {
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
+                  "default": {
+                    "kind": "literal",
+                    "value": "PENDING"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "typeName": "membership_status"
+                  },
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "MembershipStatus",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "toli_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "toli_member_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "worker_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "unique": [
+                      "toli_id",
+                      "worker_id"
+                    ]
+                  },
+                  "name": "toli_members_toli_id_fkey",
+                  "source": {
+                    "columns": [
+                      "toli_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "toli_members"
+                  },
+                  "target": {
+                    "columns": [
+                      "toli_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "tolis"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "idx_toli_members_worker"
+                  },
+                  "name": "toli_members_worker_id_fkey",
+                  "source": {
+                    "columns": [
+                      "worker_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "toli_members"
+                  },
+                  "target": {
+                    "columns": [
+                      "worker_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "worker_profiles"
                   }
                 }
               ],
               "indexes": [
                 {
                   "columns": [
-                    "authorId"
+                    "worker_id"
                   ],
-                  "name": "Post_authorId_idx_e47547ed",
-                  "prefix": "Post_authorId_idx",
+                  "name": "idx_toli_members_worker",
                   "unique": false
                 }
               ],
               "primaryKey": {
                 "columns": [
-                  "id"
-                ]
+                  "toli_member_id"
+                ],
+                "name": "toli_members_pkey"
               },
-              "uniques": []
+              "uniques": [
+                {
+                  "columns": [
+                    "toli_id",
+                    "worker_id"
+                  ],
+                  "name": "uq_toli_member"
+                }
+              ]
             },
-            "User": {
+            "tolis": {
+              "checks": [
+                {
+                  "expression": "((member_limit IS NULL) OR (member_limit >= 1))",
+                  "name": "tolis_member_limit_check"
+                }
+              ],
               "columns": {
-                "createdAt": {
-                  "codecId": "pg/timestamptz-date@1",
-                  "dataType": "pg/timestamptz",
+                "area": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "created_at": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
                   "default": {
                     "expression": "now()",
                     "kind": "function"
@@ -312,138 +4552,717 @@
                     "precision": 3
                   }
                 },
-                "email": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
-                },
-                "id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "default": {
-                    "expression": "autoincrement()",
-                    "kind": "function"
-                  },
-                  "nullable": false
-                },
-                "name": {
+                "description": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": true
                 },
-                "updatedAt": {
-                  "codecId": "pg/timestamptz-date@1",
-                  "dataType": "pg/timestamptz",
+                "latitude": {
+                  "codecId": "pg/float8@1",
+                  "dataType": "pg/float8",
+                  "nullable": false
+                },
+                "leader_worker_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "longitude": {
+                  "codecId": "pg/float8@1",
+                  "dataType": "pg/float8",
+                  "nullable": false
+                },
+                "member_limit": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": true
+                },
+                "primary_skill": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "status": {
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
+                  "default": {
+                    "kind": "literal",
+                    "value": "ACTIVE"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "typeName": "toli_status"
+                  },
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "ToliStatus",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "toli_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "toli_name": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "name": "tolis_leader_worker_id_fkey",
+                  "source": {
+                    "columns": [
+                      "leader_worker_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "tolis"
+                  },
+                  "target": {
+                    "columns": [
+                      "worker_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "worker_profiles"
+                  }
+                }
+              ],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "toli_id"
+                ],
+                "name": "tolis_pkey"
+              },
+              "uniques": []
+            },
+            "users": {
+              "columns": {
+                "account_status": {
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
+                  "default": {
+                    "kind": "literal",
+                    "value": "ACTIVE"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "typeName": "account_status"
+                  },
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "AccountStatus",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "created_at": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
                   "nullable": false,
                   "typeParams": {
                     "precision": 3
                   }
                 },
-                "username": {
+                "is_verified": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
+                "phone_number": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
-                  "nullable": true
+                  "nullable": false
+                },
+                "preferred_lang": {
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
+                  "default": {
+                    "kind": "literal",
+                    "value": "EN"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "typeName": "language_code"
+                  },
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "LanguageCode",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "push_enabled": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
+                "role": {
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
+                  "nullable": true,
+                  "typeParams": {
+                    "typeName": "user_role"
+                  },
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "UserRole",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "sms_enabled": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
+                "supabase_uid": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "user_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
                 }
               },
               "foreignKeys": [],
               "indexes": [],
               "primaryKey": {
                 "columns": [
-                  "id"
-                ]
+                  "user_id"
+                ],
+                "name": "users_pkey"
               },
               "uniques": [
                 {
                   "columns": [
-                    "email"
-                  ]
+                    "phone_number"
+                  ],
+                  "name": "users_phone_number_key"
+                },
+                {
+                  "columns": [
+                    "supabase_uid"
+                  ],
+                  "name": "users_supabase_uid_key"
                 }
+              ]
+            },
+            "wage_passbook": {
+              "checks": [
+                {
+                  "expression": "(amount_inr >= (1)::numeric)",
+                  "name": "wage_passbook_amount_inr_check"
+                }
+              ],
+              "columns": {
+                "amount_inr": {
+                  "codecId": "pg/numeric-bignumber@1",
+                  "dataType": "pg/numeric",
+                  "nullable": false
+                },
+                "attendance_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "corrects_ledger_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": true
+                },
+                "employer_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "ledger_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "note": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "payment_mode": {
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
+                  "nullable": false,
+                  "typeParams": {
+                    "typeName": "payment_mode"
+                  },
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "PaymentMode",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "payment_status": {
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
+                  "default": {
+                    "kind": "literal",
+                    "value": "PENDING_CONFIRMATION"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "typeName": "payment_status"
+                  },
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "PaymentStatus",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "recorded_at": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "upi_ref_no": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "worker_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "name": "wage_passbook_attendance_id_fkey",
+                  "source": {
+                    "columns": [
+                      "attendance_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "wage_passbook"
+                  },
+                  "target": {
+                    "columns": [
+                      "attendance_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "attendance_logs"
+                  }
+                },
+                {
+                  "name": "wage_passbook_corrects_ledger_id_fkey",
+                  "source": {
+                    "columns": [
+                      "corrects_ledger_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "wage_passbook"
+                  },
+                  "target": {
+                    "columns": [
+                      "ledger_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "wage_passbook"
+                  }
+                },
+                {
+                  "name": "wage_passbook_employer_id_fkey",
+                  "source": {
+                    "columns": [
+                      "employer_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "wage_passbook"
+                  },
+                  "target": {
+                    "columns": [
+                      "employer_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "employer_profiles"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "idx_wage_worker_recorded"
+                  },
+                  "name": "wage_passbook_worker_id_fkey",
+                  "source": {
+                    "columns": [
+                      "worker_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "wage_passbook"
+                  },
+                  "target": {
+                    "columns": [
+                      "worker_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "worker_profiles"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "worker_id",
+                    {
+                      "direction": "desc",
+                      "name": "recorded_at"
+                    }
+                  ],
+                  "name": "idx_wage_worker_recorded",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "ledger_id"
+                ],
+                "name": "wage_passbook_pkey"
+              },
+              "uniques": []
+            },
+            "worker_profiles": {
+              "checks": [
+                {
+                  "expression": "(daily_wage_rate >= (1)::numeric)",
+                  "name": "worker_profiles_daily_wage_rate_check"
+                }
+              ],
+              "columns": {
+                "availability_status": {
+                  "codecId": "pg/enum@1",
+                  "dataType": "pg/enum",
+                  "default": {
+                    "kind": "literal",
+                    "value": "AVAILABLE"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "typeName": "availability_status"
+                  },
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "AvailabilityStatus",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "avg_rating": {
+                  "codecId": "pg/numeric-bignumber@1",
+                  "dataType": "pg/numeric",
+                  "default": {
+                    "kind": "literal",
+                    "value": "0"
+                  },
+                  "nullable": false
+                },
+                "daily_wage_rate": {
+                  "codecId": "pg/numeric-bignumber@1",
+                  "dataType": "pg/numeric",
+                  "nullable": false
+                },
+                "experience_years": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "full_name": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "latitude": {
+                  "codecId": "pg/float8@1",
+                  "dataType": "pg/float8",
+                  "nullable": false
+                },
+                "longitude": {
+                  "codecId": "pg/float8@1",
+                  "dataType": "pg/float8",
+                  "nullable": false
+                },
+                "photo_url": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "primary_skill": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "qr_token": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "skill_tags": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": []
+                  },
+                  "many": {
+                    "elementNullable": true
+                  },
+                  "nullable": false
+                },
+                "upi_id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "worker_id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "primaryKey": true
+                  },
+                  "name": "worker_profiles_worker_id_fkey",
+                  "source": {
+                    "columns": [
+                      "worker_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "worker_profiles"
+                  },
+                  "target": {
+                    "columns": [
+                      "user_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "users"
+                  }
+                }
+              ],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "worker_id"
+                ],
+                "name": "worker_profiles_pkey"
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "qr_token"
+                  ],
+                  "name": "worker_profiles_qr_token_key"
+                }
+              ]
+            }
+          },
+          "valueSet": {
+            "AccountStatus": {
+              "kind": "valueSet",
+              "values": [
+                "ACTIVE",
+                "DISABLED"
+              ]
+            },
+            "ApplicationStatus": {
+              "kind": "valueSet",
+              "values": [
+                "APPLIED",
+                "OFFERED",
+                "DECLINED",
+                "ACCEPTED",
+                "REJECTED",
+                "WITHDRAWN"
+              ]
+            },
+            "AttendanceStatus": {
+              "kind": "valueSet",
+              "values": [
+                "PENDING",
+                "CHECKED_IN",
+                "COMPLETED"
+              ]
+            },
+            "AvailabilityStatus": {
+              "kind": "valueSet",
+              "values": [
+                "AVAILABLE",
+                "BUSY",
+                "UNAVAILABLE"
+              ]
+            },
+            "EmployerType": {
+              "kind": "valueSet",
+              "values": [
+                "HOUSEHOLD",
+                "CONTRACTOR",
+                "INDUSTRY"
+              ]
+            },
+            "GroupRequestStatus": {
+              "kind": "valueSet",
+              "values": [
+                "PENDING",
+                "ACCEPTED",
+                "REJECTED"
+              ]
+            },
+            "JobStatus": {
+              "kind": "valueSet",
+              "values": [
+                "OPEN",
+                "FILLED",
+                "CLOSED",
+                "COMPLETED",
+                "CANCELLED"
+              ]
+            },
+            "LanguageCode": {
+              "kind": "valueSet",
+              "values": [
+                "EN",
+                "HI",
+                "MR"
+              ]
+            },
+            "MembershipStatus": {
+              "kind": "valueSet",
+              "values": [
+                "PENDING",
+                "ACTIVE",
+                "REMOVED"
+              ]
+            },
+            "NotificationChannel": {
+              "kind": "valueSet",
+              "values": [
+                "PUSH",
+                "SMS"
+              ]
+            },
+            "PaymentMode": {
+              "kind": "valueSet",
+              "values": [
+                "UPI",
+                "CASH"
+              ]
+            },
+            "PaymentStatus": {
+              "kind": "valueSet",
+              "values": [
+                "PENDING_CONFIRMATION",
+                "CONFIRMED",
+                "DISPUTED"
+              ]
+            },
+            "RecordType": {
+              "kind": "valueSet",
+              "values": [
+                "RATING",
+                "DISPUTE"
+              ]
+            },
+            "ResolutionStatus": {
+              "kind": "valueSet",
+              "values": [
+                "OPEN",
+                "UNDER_REVIEW",
+                "RESOLVED",
+                "REJECTED"
+              ]
+            },
+            "ToliStatus": {
+              "kind": "valueSet",
+              "values": [
+                "ACTIVE",
+                "INACTIVE"
+              ]
+            },
+            "TrustBadgeStatus": {
+              "kind": "valueSet",
+              "values": [
+                "PENDING",
+                "VERIFIED",
+                "REJECTED"
+              ]
+            },
+            "UserRole": {
+              "kind": "valueSet",
+              "values": [
+                "WORKER",
+                "EMPLOYER",
+                "ADMIN"
               ]
             }
           }
         },
         "id": "public",
         "kind": "postgres-schema"
+      },
+      "vault": {
+        "entries": {
+          "extension": {
+            "supabase_vault": {
+              "kind": "extension",
+              "name": "supabase_vault"
+            }
+          },
+          "table": {}
+        },
+        "id": "vault",
+        "kind": "postgres-schema"
       }
     },
-    "storageHash": "de0326a8209b6a1a2663b6c532079b8e86f21dae6728979fa9cb63826a867b5e"
-  },
-  "execution": {
-    "executionHash": "0088c17d621b020e0cc8901da283a90c4aafcd616a9f7a4974e3d38b2f989d91",
-    "mutations": {
-      "defaults": [
-        {
-          "onCreate": {
-            "id": "timestampNow",
-            "kind": "generator",
-            "params": {
-              "precision": 3
-            }
-          },
-          "ref": {
-            "entry": "Post",
-            "field": "createdAt",
-            "namespace": "public"
-          }
-        },
-        {
-          "onCreate": {
-            "id": "timestampNow",
-            "kind": "generator",
-            "params": {
-              "precision": 3
-            }
-          },
-          "onUpdate": {
-            "id": "timestampNow",
-            "kind": "generator",
-            "params": {
-              "precision": 3
-            }
-          },
-          "ref": {
-            "entry": "Post",
-            "field": "updatedAt",
-            "namespace": "public"
-          }
-        },
-        {
-          "onCreate": {
-            "id": "timestampNow",
-            "kind": "generator",
-            "params": {
-              "precision": 3
-            }
-          },
-          "ref": {
-            "entry": "User",
-            "field": "createdAt",
-            "namespace": "public"
-          }
-        },
-        {
-          "onCreate": {
-            "id": "timestampNow",
-            "kind": "generator",
-            "params": {
-              "precision": 3
-            }
-          },
-          "onUpdate": {
-            "id": "timestampNow",
-            "kind": "generator",
-            "params": {
-              "precision": 3
-            }
-          },
-          "ref": {
-            "entry": "User",
-            "field": "updatedAt",
-            "namespace": "public"
-          }
-        }
-      ]
-    }
+    "storageHash": "f3ed283df19ccbe499631fde955e5722cac0fc1ab94b1c0745fcffe2e246d3de"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",

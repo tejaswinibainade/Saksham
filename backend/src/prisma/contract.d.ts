@@ -18,9 +18,8 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'de0326a8209b6a1a2663b6c532079b8e86f21dae6728979fa9cb63826a867b5e'>;
-export type ExecutionHash =
-  ExecutionHashBase<'0088c17d621b020e0cc8901da283a90c4aafcd616a9f7a4974e3d38b2f989d91'>;
+  StorageHashBase<'f3ed283df19ccbe499631fde955e5722cac0fc1ab94b1c0745fcffe2e246d3de'>;
+export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7'>;
 
@@ -290,7 +289,100 @@ type DefaultLiteralValue<CodecId extends string, Encoded> = CodecId extends keyo
   : Encoded;
 type ParameterizedOutputTypeFunctions = PgParameterizedOutputTypes;
 
-type FieldTypeOverrides = {};
+type FieldTypeOverrides = {
+  readonly public: {
+    readonly models: {
+      readonly AttendanceLogs: {
+        readonly status: {
+          readonly output: 'PENDING' | 'CHECKED_IN' | 'COMPLETED';
+          readonly input: 'PENDING' | 'CHECKED_IN' | 'COMPLETED';
+        };
+      };
+      readonly DisputesRatings: {
+        readonly recordType: {
+          readonly output: 'RATING' | 'DISPUTE';
+          readonly input: 'RATING' | 'DISPUTE';
+        };
+        readonly resolutionStatus: {
+          readonly output: 'OPEN' | 'UNDER_REVIEW' | 'RESOLVED' | 'REJECTED';
+          readonly input: 'OPEN' | 'UNDER_REVIEW' | 'RESOLVED' | 'REJECTED';
+        };
+      };
+      readonly EmployerProfiles: {
+        readonly employerType: {
+          readonly output: 'HOUSEHOLD' | 'CONTRACTOR' | 'INDUSTRY';
+          readonly input: 'HOUSEHOLD' | 'CONTRACTOR' | 'INDUSTRY';
+        };
+        readonly trustBadgeStatus: {
+          readonly output: 'PENDING' | 'VERIFIED' | 'REJECTED';
+          readonly input: 'PENDING' | 'VERIFIED' | 'REJECTED';
+        };
+      };
+      readonly GroupHiringRequests: {
+        readonly requestStatus: {
+          readonly output: 'PENDING' | 'ACCEPTED' | 'REJECTED';
+          readonly input: 'PENDING' | 'ACCEPTED' | 'REJECTED';
+        };
+      };
+      readonly JobApplications: {
+        readonly status: {
+          readonly output:
+            'APPLIED' | 'OFFERED' | 'DECLINED' | 'ACCEPTED' | 'REJECTED' | 'WITHDRAWN';
+          readonly input:
+            'APPLIED' | 'OFFERED' | 'DECLINED' | 'ACCEPTED' | 'REJECTED' | 'WITHDRAWN';
+        };
+      };
+      readonly Jobs: {
+        readonly status: {
+          readonly output: 'OPEN' | 'FILLED' | 'CLOSED' | 'COMPLETED' | 'CANCELLED';
+          readonly input: 'OPEN' | 'FILLED' | 'CLOSED' | 'COMPLETED' | 'CANCELLED';
+        };
+      };
+      readonly Notifications: {
+        readonly channel: { readonly output: 'PUSH' | 'SMS'; readonly input: 'PUSH' | 'SMS' };
+      };
+      readonly ToliMembers: {
+        readonly membershipStatus: {
+          readonly output: 'PENDING' | 'ACTIVE' | 'REMOVED';
+          readonly input: 'PENDING' | 'ACTIVE' | 'REMOVED';
+        };
+      };
+      readonly Tolis: {
+        readonly status: {
+          readonly output: 'ACTIVE' | 'INACTIVE';
+          readonly input: 'ACTIVE' | 'INACTIVE';
+        };
+      };
+      readonly Users: {
+        readonly accountStatus: {
+          readonly output: 'ACTIVE' | 'DISABLED';
+          readonly input: 'ACTIVE' | 'DISABLED';
+        };
+        readonly preferredLang: {
+          readonly output: 'EN' | 'HI' | 'MR';
+          readonly input: 'EN' | 'HI' | 'MR';
+        };
+        readonly role: {
+          readonly output: 'WORKER' | 'EMPLOYER' | 'ADMIN';
+          readonly input: 'WORKER' | 'EMPLOYER' | 'ADMIN';
+        };
+      };
+      readonly WagePassbook: {
+        readonly paymentMode: { readonly output: 'UPI' | 'CASH'; readonly input: 'UPI' | 'CASH' };
+        readonly paymentStatus: {
+          readonly output: 'PENDING_CONFIRMATION' | 'CONFIRMED' | 'DISPUTED';
+          readonly input: 'PENDING_CONFIRMATION' | 'CONFIRMED' | 'DISPUTED';
+        };
+      };
+      readonly WorkerProfiles: {
+        readonly availabilityStatus: {
+          readonly output: 'AVAILABLE' | 'BUSY' | 'UNAVAILABLE';
+          readonly input: 'AVAILABLE' | 'BUSY' | 'UNAVAILABLE';
+        };
+      };
+    };
+  };
+};
 export type FieldOutputTypes = FieldTypesFromDomain<
   ContractBase['domain']['namespaces'],
   CodecTypes,
@@ -307,7 +399,96 @@ export type FieldInputTypes = FieldTypesFromDomain<
   'input',
   ContractBase['storage']['namespaces']
 >;
-type ColumnTypeOverrides = {};
+type ColumnTypeOverrides = {
+  readonly public: {
+    readonly attendance_logs: {
+      readonly status: {
+        readonly output: 'PENDING' | 'CHECKED_IN' | 'COMPLETED';
+        readonly input: 'PENDING' | 'CHECKED_IN' | 'COMPLETED';
+      };
+    };
+    readonly disputes_ratings: {
+      readonly record_type: {
+        readonly output: 'RATING' | 'DISPUTE';
+        readonly input: 'RATING' | 'DISPUTE';
+      };
+      readonly resolution_status: {
+        readonly output: 'OPEN' | 'UNDER_REVIEW' | 'RESOLVED' | 'REJECTED';
+        readonly input: 'OPEN' | 'UNDER_REVIEW' | 'RESOLVED' | 'REJECTED';
+      };
+    };
+    readonly employer_profiles: {
+      readonly employer_type: {
+        readonly output: 'HOUSEHOLD' | 'CONTRACTOR' | 'INDUSTRY';
+        readonly input: 'HOUSEHOLD' | 'CONTRACTOR' | 'INDUSTRY';
+      };
+      readonly trust_badge_status: {
+        readonly output: 'PENDING' | 'VERIFIED' | 'REJECTED';
+        readonly input: 'PENDING' | 'VERIFIED' | 'REJECTED';
+      };
+    };
+    readonly group_hiring_requests: {
+      readonly request_status: {
+        readonly output: 'PENDING' | 'ACCEPTED' | 'REJECTED';
+        readonly input: 'PENDING' | 'ACCEPTED' | 'REJECTED';
+      };
+    };
+    readonly job_applications: {
+      readonly status: {
+        readonly output: 'APPLIED' | 'OFFERED' | 'DECLINED' | 'ACCEPTED' | 'REJECTED' | 'WITHDRAWN';
+        readonly input: 'APPLIED' | 'OFFERED' | 'DECLINED' | 'ACCEPTED' | 'REJECTED' | 'WITHDRAWN';
+      };
+    };
+    readonly jobs: {
+      readonly status: {
+        readonly output: 'OPEN' | 'FILLED' | 'CLOSED' | 'COMPLETED' | 'CANCELLED';
+        readonly input: 'OPEN' | 'FILLED' | 'CLOSED' | 'COMPLETED' | 'CANCELLED';
+      };
+    };
+    readonly notifications: {
+      readonly channel: { readonly output: 'PUSH' | 'SMS'; readonly input: 'PUSH' | 'SMS' };
+    };
+    readonly toli_members: {
+      readonly membership_status: {
+        readonly output: 'PENDING' | 'ACTIVE' | 'REMOVED';
+        readonly input: 'PENDING' | 'ACTIVE' | 'REMOVED';
+      };
+    };
+    readonly tolis: {
+      readonly status: {
+        readonly output: 'ACTIVE' | 'INACTIVE';
+        readonly input: 'ACTIVE' | 'INACTIVE';
+      };
+    };
+    readonly users: {
+      readonly account_status: {
+        readonly output: 'ACTIVE' | 'DISABLED';
+        readonly input: 'ACTIVE' | 'DISABLED';
+      };
+      readonly preferred_lang: {
+        readonly output: 'EN' | 'HI' | 'MR';
+        readonly input: 'EN' | 'HI' | 'MR';
+      };
+      readonly role: {
+        readonly output: 'WORKER' | 'EMPLOYER' | 'ADMIN';
+        readonly input: 'WORKER' | 'EMPLOYER' | 'ADMIN';
+      };
+    };
+    readonly wage_passbook: {
+      readonly payment_mode: { readonly output: 'UPI' | 'CASH'; readonly input: 'UPI' | 'CASH' };
+      readonly payment_status: {
+        readonly output: 'PENDING_CONFIRMATION' | 'CONFIRMED' | 'DISPUTED';
+        readonly input: 'PENDING_CONFIRMATION' | 'CONFIRMED' | 'DISPUTED';
+      };
+    };
+    readonly worker_profiles: {
+      readonly availability_status: {
+        readonly output: 'AVAILABLE' | 'BUSY' | 'UNAVAILABLE';
+        readonly input: 'AVAILABLE' | 'BUSY' | 'UNAVAILABLE';
+      };
+    };
+  };
+};
 export type StorageColumnTypes = ColumnTypesFromStorage<
   ContractBase['storage'],
   CodecTypes,
@@ -324,32 +505,290 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 >;
 
 export namespace Models {
-  export type public_Post = {
-    authorId: FieldOutputTypes['public']['Post']['authorId'];
-    content: FieldOutputTypes['public']['Post']['content'];
-    createdAt: FieldOutputTypes['public']['Post']['createdAt'];
-    id: FieldOutputTypes['public']['Post']['id'];
-    title: FieldOutputTypes['public']['Post']['title'];
-    updatedAt: FieldOutputTypes['public']['Post']['updatedAt'];
-    author: public_User;
-    readonly [RelationKeys]?: 'author';
+  export type public_AttendanceLogs = {
+    attendanceId: FieldOutputTypes['public']['AttendanceLogs']['attendanceId'];
+    checkInTime: FieldOutputTypes['public']['AttendanceLogs']['checkInTime'];
+    checkOutTime: FieldOutputTypes['public']['AttendanceLogs']['checkOutTime'];
+    eveningOtpAttempts: FieldOutputTypes['public']['AttendanceLogs']['eveningOtpAttempts'];
+    eveningOtpHash: FieldOutputTypes['public']['AttendanceLogs']['eveningOtpHash'];
+    jobId: FieldOutputTypes['public']['AttendanceLogs']['jobId'];
+    morningOtpAttempts: FieldOutputTypes['public']['AttendanceLogs']['morningOtpAttempts'];
+    morningOtpHash: FieldOutputTypes['public']['AttendanceLogs']['morningOtpHash'];
+    otpExpiresAt: FieldOutputTypes['public']['AttendanceLogs']['otpExpiresAt'];
+    status: FieldOutputTypes['public']['AttendanceLogs']['status'];
+    workerId: FieldOutputTypes['public']['AttendanceLogs']['workerId'];
+    disputesRatings: public_DisputesRatings[];
+    job: public_Jobs;
+    wagePassbooks: public_WagePassbook[];
+    worker: public_WorkerProfiles;
+    readonly [RelationKeys]?: 'disputesRatings' | 'job' | 'wagePassbooks' | 'worker';
   };
-  export type public_User = {
-    createdAt: FieldOutputTypes['public']['User']['createdAt'];
-    email: FieldOutputTypes['public']['User']['email'];
-    id: FieldOutputTypes['public']['User']['id'];
-    name: FieldOutputTypes['public']['User']['name'];
-    updatedAt: FieldOutputTypes['public']['User']['updatedAt'];
-    username: FieldOutputTypes['public']['User']['username'];
-    posts: public_Post[];
-    readonly [RelationKeys]?: 'posts';
+  export type public_AuditLogs = {
+    action: FieldOutputTypes['public']['AuditLogs']['action'];
+    actorId: FieldOutputTypes['public']['AuditLogs']['actorId'];
+    auditLogId: FieldOutputTypes['public']['AuditLogs']['auditLogId'];
+    createdAt: FieldOutputTypes['public']['AuditLogs']['createdAt'];
+    reason: FieldOutputTypes['public']['AuditLogs']['reason'];
+    targetId: FieldOutputTypes['public']['AuditLogs']['targetId'];
+    actor: public_Users;
+    readonly [RelationKeys]?: 'actor';
+  };
+  export type public_DisputeMessages = {
+    createdAt: FieldOutputTypes['public']['DisputeMessages']['createdAt'];
+    disputeId: FieldOutputTypes['public']['DisputeMessages']['disputeId'];
+    disputeMessageId: FieldOutputTypes['public']['DisputeMessages']['disputeMessageId'];
+    message: FieldOutputTypes['public']['DisputeMessages']['message'];
+    photoPath: FieldOutputTypes['public']['DisputeMessages']['photoPath'];
+    senderId: FieldOutputTypes['public']['DisputeMessages']['senderId'];
+    dispute: public_DisputesRatings;
+    sender: public_Users;
+    readonly [RelationKeys]?: 'dispute' | 'sender';
+  };
+  export type public_DisputesRatings = {
+    adminNotes: FieldOutputTypes['public']['DisputesRatings']['adminNotes'];
+    attendanceId: FieldOutputTypes['public']['DisputesRatings']['attendanceId'];
+    comment: FieldOutputTypes['public']['DisputesRatings']['comment'];
+    createdAt: FieldOutputTypes['public']['DisputesRatings']['createdAt'];
+    disputeReason: FieldOutputTypes['public']['DisputesRatings']['disputeReason'];
+    jobId: FieldOutputTypes['public']['DisputesRatings']['jobId'];
+    ledgerId: FieldOutputTypes['public']['DisputesRatings']['ledgerId'];
+    raisedById: FieldOutputTypes['public']['DisputesRatings']['raisedById'];
+    ratingScore: FieldOutputTypes['public']['DisputesRatings']['ratingScore'];
+    ratingTags: FieldOutputTypes['public']['DisputesRatings']['ratingTags'];
+    recordId: FieldOutputTypes['public']['DisputesRatings']['recordId'];
+    recordType: FieldOutputTypes['public']['DisputesRatings']['recordType'];
+    resolutionStatus: FieldOutputTypes['public']['DisputesRatings']['resolutionStatus'];
+    targetUserId: FieldOutputTypes['public']['DisputesRatings']['targetUserId'];
+    attendance: public_AttendanceLogs | null;
+    disputeMessages: public_DisputeMessages[];
+    job: public_Jobs;
+    ledger: public_WagePassbook | null;
+    raisedBy: public_Users;
+    targetUser: public_Users;
+    readonly [RelationKeys]?:
+      'attendance' | 'disputeMessages' | 'job' | 'ledger' | 'raisedBy' | 'targetUser';
+  };
+  export type public_EmployerProfiles = {
+    address: FieldOutputTypes['public']['EmployerProfiles']['address'];
+    avgRating: FieldOutputTypes['public']['EmployerProfiles']['avgRating'];
+    businessOrName: FieldOutputTypes['public']['EmployerProfiles']['businessOrName'];
+    businessProofUrl: FieldOutputTypes['public']['EmployerProfiles']['businessProofUrl'];
+    employerId: FieldOutputTypes['public']['EmployerProfiles']['employerId'];
+    employerType: FieldOutputTypes['public']['EmployerProfiles']['employerType'];
+    idProofUrl: FieldOutputTypes['public']['EmployerProfiles']['idProofUrl'];
+    rejectionReason: FieldOutputTypes['public']['EmployerProfiles']['rejectionReason'];
+    trustBadgeStatus: FieldOutputTypes['public']['EmployerProfiles']['trustBadgeStatus'];
+    employer: public_Users;
+    groupHiringRequests: public_GroupHiringRequests[];
+    jobs: public_Jobs[];
+    wagePassbooks: public_WagePassbook[];
+    readonly [RelationKeys]?: 'employer' | 'groupHiringRequests' | 'jobs' | 'wagePassbooks';
+  };
+  export type public_FcmTokens = {
+    createdAt: FieldOutputTypes['public']['FcmTokens']['createdAt'];
+    token: FieldOutputTypes['public']['FcmTokens']['token'];
+    tokenId: FieldOutputTypes['public']['FcmTokens']['tokenId'];
+    userId: FieldOutputTypes['public']['FcmTokens']['userId'];
+    user: public_Users;
+    readonly [RelationKeys]?: 'user';
+  };
+  export type public_GroupHiringRequests = {
+    createdAt: FieldOutputTypes['public']['GroupHiringRequests']['createdAt'];
+    employerId: FieldOutputTypes['public']['GroupHiringRequests']['employerId'];
+    groupRequestId: FieldOutputTypes['public']['GroupHiringRequests']['groupRequestId'];
+    jobId: FieldOutputTypes['public']['GroupHiringRequests']['jobId'];
+    requestStatus: FieldOutputTypes['public']['GroupHiringRequests']['requestStatus'];
+    toliId: FieldOutputTypes['public']['GroupHiringRequests']['toliId'];
+    workersRequired: FieldOutputTypes['public']['GroupHiringRequests']['workersRequired'];
+    employer: public_EmployerProfiles;
+    job: public_Jobs;
+    toli: public_Tolis;
+    readonly [RelationKeys]?: 'employer' | 'job' | 'toli';
+  };
+  export type public_JobApplications = {
+    applicationId: FieldOutputTypes['public']['JobApplications']['applicationId'];
+    appliedAt: FieldOutputTypes['public']['JobApplications']['appliedAt'];
+    jobId: FieldOutputTypes['public']['JobApplications']['jobId'];
+    status: FieldOutputTypes['public']['JobApplications']['status'];
+    toliId: FieldOutputTypes['public']['JobApplications']['toliId'];
+    workerId: FieldOutputTypes['public']['JobApplications']['workerId'];
+    job: public_Jobs;
+    toli: public_Tolis | null;
+    worker: public_WorkerProfiles;
+    readonly [RelationKeys]?: 'job' | 'toli' | 'worker';
+  };
+  export type public_Jobs = {
+    address: FieldOutputTypes['public']['Jobs']['address'];
+    createdAt: FieldOutputTypes['public']['Jobs']['createdAt'];
+    description: FieldOutputTypes['public']['Jobs']['description'];
+    employerId: FieldOutputTypes['public']['Jobs']['employerId'];
+    jobId: FieldOutputTypes['public']['Jobs']['jobId'];
+    latitude: FieldOutputTypes['public']['Jobs']['latitude'];
+    longitude: FieldOutputTypes['public']['Jobs']['longitude'];
+    skillRequired: FieldOutputTypes['public']['Jobs']['skillRequired'];
+    startTime: FieldOutputTypes['public']['Jobs']['startTime'];
+    status: FieldOutputTypes['public']['Jobs']['status'];
+    title: FieldOutputTypes['public']['Jobs']['title'];
+    wagePerDay: FieldOutputTypes['public']['Jobs']['wagePerDay'];
+    workDate: FieldOutputTypes['public']['Jobs']['workDate'];
+    workersNeeded: FieldOutputTypes['public']['Jobs']['workersNeeded'];
+    attendanceLogs: public_AttendanceLogs[];
+    disputesRatings: public_DisputesRatings[];
+    employer: public_EmployerProfiles;
+    groupHiringRequests: public_GroupHiringRequests[];
+    jobApplications: public_JobApplications[];
+    readonly [RelationKeys]?:
+      'attendanceLogs' | 'disputesRatings' | 'employer' | 'groupHiringRequests' | 'jobApplications';
+  };
+  export type public_Notifications = {
+    channel: FieldOutputTypes['public']['Notifications']['channel'];
+    createdAt: FieldOutputTypes['public']['Notifications']['createdAt'];
+    deliveryStatus: FieldOutputTypes['public']['Notifications']['deliveryStatus'];
+    isRead: FieldOutputTypes['public']['Notifications']['isRead'];
+    message: FieldOutputTypes['public']['Notifications']['message'];
+    notificationId: FieldOutputTypes['public']['Notifications']['notificationId'];
+    userId: FieldOutputTypes['public']['Notifications']['userId'];
+    user: public_Users;
+    readonly [RelationKeys]?: 'user';
+  };
+  export type public_Reports = {
+    createdAt: FieldOutputTypes['public']['Reports']['createdAt'];
+    details: FieldOutputTypes['public']['Reports']['details'];
+    reason: FieldOutputTypes['public']['Reports']['reason'];
+    reportId: FieldOutputTypes['public']['Reports']['reportId'];
+    reportedId: FieldOutputTypes['public']['Reports']['reportedId'];
+    reporterId: FieldOutputTypes['public']['Reports']['reporterId'];
+    resolvedAt: FieldOutputTypes['public']['Reports']['resolvedAt'];
+    reported: public_Users;
+    reporter: public_Users;
+    readonly [RelationKeys]?: 'reported' | 'reporter';
+  };
+  export type public_ToliMembers = {
+    joinedAt: FieldOutputTypes['public']['ToliMembers']['joinedAt'];
+    membershipStatus: FieldOutputTypes['public']['ToliMembers']['membershipStatus'];
+    toliId: FieldOutputTypes['public']['ToliMembers']['toliId'];
+    toliMemberId: FieldOutputTypes['public']['ToliMembers']['toliMemberId'];
+    workerId: FieldOutputTypes['public']['ToliMembers']['workerId'];
+    toli: public_Tolis;
+    worker: public_WorkerProfiles;
+    readonly [RelationKeys]?: 'toli' | 'worker';
+  };
+  export type public_Tolis = {
+    area: FieldOutputTypes['public']['Tolis']['area'];
+    createdAt: FieldOutputTypes['public']['Tolis']['createdAt'];
+    description: FieldOutputTypes['public']['Tolis']['description'];
+    latitude: FieldOutputTypes['public']['Tolis']['latitude'];
+    leaderWorkerId: FieldOutputTypes['public']['Tolis']['leaderWorkerId'];
+    longitude: FieldOutputTypes['public']['Tolis']['longitude'];
+    memberLimit: FieldOutputTypes['public']['Tolis']['memberLimit'];
+    primarySkill: FieldOutputTypes['public']['Tolis']['primarySkill'];
+    status: FieldOutputTypes['public']['Tolis']['status'];
+    toliId: FieldOutputTypes['public']['Tolis']['toliId'];
+    toliName: FieldOutputTypes['public']['Tolis']['toliName'];
+    groupHiringRequests: public_GroupHiringRequests[];
+    jobApplications: public_JobApplications[];
+    leaderWorker: public_WorkerProfiles;
+    toliMembers: public_ToliMembers[];
+    readonly [RelationKeys]?:
+      'groupHiringRequests' | 'jobApplications' | 'leaderWorker' | 'toliMembers';
+  };
+  export type public_Users = {
+    accountStatus: FieldOutputTypes['public']['Users']['accountStatus'];
+    createdAt: FieldOutputTypes['public']['Users']['createdAt'];
+    isVerified: FieldOutputTypes['public']['Users']['isVerified'];
+    phoneNumber: FieldOutputTypes['public']['Users']['phoneNumber'];
+    preferredLang: FieldOutputTypes['public']['Users']['preferredLang'];
+    pushEnabled: FieldOutputTypes['public']['Users']['pushEnabled'];
+    role: FieldOutputTypes['public']['Users']['role'];
+    smsEnabled: FieldOutputTypes['public']['Users']['smsEnabled'];
+    supabaseUid: FieldOutputTypes['public']['Users']['supabaseUid'];
+    userId: FieldOutputTypes['public']['Users']['userId'];
+    auditLogs: public_AuditLogs[];
+    disputeMessages: public_DisputeMessages[];
+    disputesRatings: public_DisputesRatings[];
+    disputesRatingsDisputesRatings: public_DisputesRatings[];
+    employerProfiles: public_EmployerProfiles | null;
+    fcmTokens: public_FcmTokens[];
+    notifications: public_Notifications[];
+    reports: public_Reports[];
+    reportsReports: public_Reports[];
+    workerProfiles: public_WorkerProfiles | null;
+    readonly [RelationKeys]?:
+      | 'auditLogs'
+      | 'disputeMessages'
+      | 'disputesRatings'
+      | 'disputesRatingsDisputesRatings'
+      | 'employerProfiles'
+      | 'fcmTokens'
+      | 'notifications'
+      | 'reports'
+      | 'reportsReports'
+      | 'workerProfiles';
+  };
+  export type public_WagePassbook = {
+    amountInr: FieldOutputTypes['public']['WagePassbook']['amountInr'];
+    attendanceId: FieldOutputTypes['public']['WagePassbook']['attendanceId'];
+    correctsLedgerId: FieldOutputTypes['public']['WagePassbook']['correctsLedgerId'];
+    employerId: FieldOutputTypes['public']['WagePassbook']['employerId'];
+    ledgerId: FieldOutputTypes['public']['WagePassbook']['ledgerId'];
+    note: FieldOutputTypes['public']['WagePassbook']['note'];
+    paymentMode: FieldOutputTypes['public']['WagePassbook']['paymentMode'];
+    paymentStatus: FieldOutputTypes['public']['WagePassbook']['paymentStatus'];
+    recordedAt: FieldOutputTypes['public']['WagePassbook']['recordedAt'];
+    upiRefNo: FieldOutputTypes['public']['WagePassbook']['upiRefNo'];
+    workerId: FieldOutputTypes['public']['WagePassbook']['workerId'];
+    attendance: public_AttendanceLogs;
+    correctsLedger: public_WagePassbook | null;
+    disputesRatings: public_DisputesRatings[];
+    employer: public_EmployerProfiles;
+    wagePassbooks: public_WagePassbook[];
+    worker: public_WorkerProfiles;
+    readonly [RelationKeys]?:
+      'attendance' | 'correctsLedger' | 'disputesRatings' | 'employer' | 'wagePassbooks' | 'worker';
+  };
+  export type public_WorkerProfiles = {
+    availabilityStatus: FieldOutputTypes['public']['WorkerProfiles']['availabilityStatus'];
+    avgRating: FieldOutputTypes['public']['WorkerProfiles']['avgRating'];
+    dailyWageRate: FieldOutputTypes['public']['WorkerProfiles']['dailyWageRate'];
+    experienceYears: FieldOutputTypes['public']['WorkerProfiles']['experienceYears'];
+    fullName: FieldOutputTypes['public']['WorkerProfiles']['fullName'];
+    latitude: FieldOutputTypes['public']['WorkerProfiles']['latitude'];
+    longitude: FieldOutputTypes['public']['WorkerProfiles']['longitude'];
+    photoUrl: FieldOutputTypes['public']['WorkerProfiles']['photoUrl'];
+    primarySkill: FieldOutputTypes['public']['WorkerProfiles']['primarySkill'];
+    qrToken: FieldOutputTypes['public']['WorkerProfiles']['qrToken'];
+    skillTags: FieldOutputTypes['public']['WorkerProfiles']['skillTags'];
+    upiId: FieldOutputTypes['public']['WorkerProfiles']['upiId'];
+    workerId: FieldOutputTypes['public']['WorkerProfiles']['workerId'];
+    attendanceLogs: public_AttendanceLogs[];
+    jobApplications: public_JobApplications[];
+    toliMembers: public_ToliMembers[];
+    tolis: public_Tolis[];
+    wagePassbooks: public_WagePassbook[];
+    worker: public_Users;
+    readonly [RelationKeys]?:
+      'attendanceLogs' | 'jobApplications' | 'toliMembers' | 'tolis' | 'wagePassbooks' | 'worker';
   };
 }
 
 export declare const models: {
   public: {
-    Post: Models.public_Post;
-    User: Models.public_User;
+    AttendanceLogs: Models.public_AttendanceLogs;
+    AuditLogs: Models.public_AuditLogs;
+    DisputeMessages: Models.public_DisputeMessages;
+    DisputesRatings: Models.public_DisputesRatings;
+    EmployerProfiles: Models.public_EmployerProfiles;
+    FcmTokens: Models.public_FcmTokens;
+    GroupHiringRequests: Models.public_GroupHiringRequests;
+    JobApplications: Models.public_JobApplications;
+    Jobs: Models.public_Jobs;
+    Notifications: Models.public_Notifications;
+    Reports: Models.public_Reports;
+    ToliMembers: Models.public_ToliMembers;
+    Tolis: Models.public_Tolis;
+    Users: Models.public_Users;
+    WagePassbook: Models.public_WagePassbook;
+    WorkerProfiles: Models.public_WorkerProfiles;
   };
 };
 
@@ -366,41 +805,938 @@ export type TypeMaps = TypeMapsType<
 type ContractBase = Omit<
   ContractType<{
     readonly namespaces: {
+      readonly extensions: {
+        readonly id: 'extensions';
+        readonly kind: 'postgres-schema';
+        readonly entries: { readonly table: {} };
+      };
       readonly public: {
         readonly id: 'public';
         readonly kind: 'postgres-schema';
         readonly entries: {
           readonly table: {
-            readonly Post: {
+            readonly attendance_logs: {
               columns: {
-                readonly authorId: {
+                readonly attendance_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'gen_random_uuid()';
+                  };
+                  readonly many: false;
+                };
+                readonly check_in_time: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly check_out_time: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly evening_otp_attempts: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
                   readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/int4@1', 0>;
+                  };
                   readonly many: false;
                 };
-                readonly content: {
+                readonly evening_otp_hash: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: true;
                   readonly many: false;
                 };
-                readonly createdAt: {
-                  readonly dataType: 'pg/timestamptz';
-                  readonly codecId: 'pg/timestamptz-date@1';
+                readonly job_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly morning_otp_attempts: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/int4@1', 0>;
+                  };
+                  readonly many: false;
+                };
+                readonly morning_otp_hash: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly otp_expires_at: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly status: {
+                  readonly dataType: 'pg/enum';
+                  readonly codecId: 'pg/enum@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/enum@1', 'PENDING'>;
+                  };
+                  readonly typeParams: { readonly typeName: 'attendance_status' };
+                  readonly many: false;
+                };
+                readonly worker_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: {
+                readonly columns: readonly ['attendance_id'];
+                readonly name: 'attendance_logs_pkey';
+              };
+              uniques: readonly [
+                {
+                  readonly columns: readonly ['job_id', 'worker_id'];
+                  readonly name: 'uq_attendance_job_worker';
+                },
+              ];
+              indexes: readonly [
+                {
+                  readonly name: 'idx_attendance_worker';
+                  readonly columns: readonly ['worker_id'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'attendance_logs';
+                    readonly columns: readonly ['job_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'jobs';
+                    readonly columns: readonly ['job_id'];
+                  };
+                  readonly name: 'attendance_logs_job_id_fkey';
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'attendance_logs';
+                    readonly columns: readonly ['worker_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'worker_profiles';
+                    readonly columns: readonly ['worker_id'];
+                  };
+                  readonly name: 'attendance_logs_worker_id_fkey';
+                },
+              ];
+            };
+            readonly audit_logs: {
+              columns: {
+                readonly action: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly actor_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly audit_log_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'gen_random_uuid()';
+                  };
+                  readonly many: false;
+                };
+                readonly created_at: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-date@1';
                   readonly nullable: false;
                   readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
                   readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
-                readonly id: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
+                readonly reason: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly target_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: {
+                readonly columns: readonly ['audit_log_id'];
+                readonly name: 'audit_logs_pkey';
+              };
+              uniques: readonly [];
+              indexes: readonly [];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'audit_logs';
+                    readonly columns: readonly ['actor_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['user_id'];
+                  };
+                  readonly name: 'audit_logs_actor_id_fkey';
+                },
+              ];
+            };
+            readonly dispute_messages: {
+              columns: {
+                readonly created_at: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly dispute_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly dispute_message_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
                   readonly nullable: false;
                   readonly default: {
                     readonly kind: 'function';
-                    readonly expression: 'autoincrement()';
+                    readonly expression: 'gen_random_uuid()';
                   };
+                  readonly many: false;
+                };
+                readonly message: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly photo_path: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly sender_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: {
+                readonly columns: readonly ['dispute_message_id'];
+                readonly name: 'dispute_messages_pkey';
+              };
+              uniques: readonly [];
+              indexes: readonly [];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'dispute_messages';
+                    readonly columns: readonly ['dispute_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'disputes_ratings';
+                    readonly columns: readonly ['record_id'];
+                  };
+                  readonly name: 'dispute_messages_dispute_id_fkey';
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'dispute_messages';
+                    readonly columns: readonly ['sender_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['user_id'];
+                  };
+                  readonly name: 'dispute_messages_sender_id_fkey';
+                },
+              ];
+            };
+            readonly disputes_ratings: {
+              columns: {
+                readonly admin_notes: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly attendance_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly comment: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly created_at: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly dispute_reason: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly job_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly ledger_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly raised_by_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly rating_score: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly rating_tags: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', readonly []>;
+                  };
+                  readonly many: { readonly elementNullable: true };
+                };
+                readonly record_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'gen_random_uuid()';
+                  };
+                  readonly many: false;
+                };
+                readonly record_type: {
+                  readonly dataType: 'pg/enum';
+                  readonly codecId: 'pg/enum@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly typeName: 'record_type' };
+                  readonly many: false;
+                };
+                readonly resolution_status: {
+                  readonly dataType: 'pg/enum';
+                  readonly codecId: 'pg/enum@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/enum@1', 'OPEN'>;
+                  };
+                  readonly typeParams: { readonly typeName: 'resolution_status' };
+                  readonly many: false;
+                };
+                readonly target_user_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: {
+                readonly columns: readonly ['record_id'];
+                readonly name: 'disputes_ratings_pkey';
+              };
+              uniques: readonly [
+                {
+                  readonly columns: readonly [
+                    'job_id',
+                    'raised_by_id',
+                    'target_user_id',
+                    'record_type',
+                  ];
+                  readonly name: 'uq_job_rater_target_record';
+                },
+              ];
+              indexes: readonly [
+                {
+                  readonly name: 'idx_disputes_target_status';
+                  readonly columns: readonly ['target_user_id', 'resolution_status'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'disputes_ratings';
+                    readonly columns: readonly ['attendance_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'attendance_logs';
+                    readonly columns: readonly ['attendance_id'];
+                  };
+                  readonly name: 'disputes_ratings_attendance_id_fkey';
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'disputes_ratings';
+                    readonly columns: readonly ['job_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'jobs';
+                    readonly columns: readonly ['job_id'];
+                  };
+                  readonly name: 'disputes_ratings_job_id_fkey';
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'disputes_ratings';
+                    readonly columns: readonly ['ledger_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'wage_passbook';
+                    readonly columns: readonly ['ledger_id'];
+                  };
+                  readonly name: 'disputes_ratings_ledger_id_fkey';
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'disputes_ratings';
+                    readonly columns: readonly ['raised_by_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['user_id'];
+                  };
+                  readonly name: 'disputes_ratings_raised_by_id_fkey';
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'disputes_ratings';
+                    readonly columns: readonly ['target_user_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['user_id'];
+                  };
+                  readonly name: 'disputes_ratings_target_user_id_fkey';
+                },
+              ];
+            };
+            readonly employer_profiles: {
+              columns: {
+                readonly address: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly avg_rating: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric-bignumber@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/numeric-bignumber@1', '0'>;
+                  };
+                  readonly many: false;
+                };
+                readonly business_or_name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly business_proof_url: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly employer_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly employer_type: {
+                  readonly dataType: 'pg/enum';
+                  readonly codecId: 'pg/enum@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly typeName: 'employer_type' };
+                  readonly many: false;
+                };
+                readonly id_proof_url: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly rejection_reason: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly trust_badge_status: {
+                  readonly dataType: 'pg/enum';
+                  readonly codecId: 'pg/enum@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/enum@1', 'PENDING'>;
+                  };
+                  readonly typeParams: { readonly typeName: 'trust_badge_status' };
+                  readonly many: false;
+                };
+              };
+              primaryKey: {
+                readonly columns: readonly ['employer_id'];
+                readonly name: 'employer_profiles_pkey';
+              };
+              uniques: readonly [];
+              indexes: readonly [];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'employer_profiles';
+                    readonly columns: readonly ['employer_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['user_id'];
+                  };
+                  readonly name: 'employer_profiles_employer_id_fkey';
+                },
+              ];
+            };
+            readonly fcm_tokens: {
+              columns: {
+                readonly created_at: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly token: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly token_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'gen_random_uuid()';
+                  };
+                  readonly many: false;
+                };
+                readonly user_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: {
+                readonly columns: readonly ['token_id'];
+                readonly name: 'fcm_tokens_pkey';
+              };
+              uniques: readonly [
+                { readonly columns: readonly ['token']; readonly name: 'fcm_tokens_token_key' },
+              ];
+              indexes: readonly [
+                {
+                  readonly name: 'idx_fcm_tokens_user';
+                  readonly columns: readonly ['user_id'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'fcm_tokens';
+                    readonly columns: readonly ['user_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['user_id'];
+                  };
+                  readonly name: 'fcm_tokens_user_id_fkey';
+                },
+              ];
+            };
+            readonly group_hiring_requests: {
+              columns: {
+                readonly created_at: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly employer_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly group_request_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'gen_random_uuid()';
+                  };
+                  readonly many: false;
+                };
+                readonly job_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly request_status: {
+                  readonly dataType: 'pg/enum';
+                  readonly codecId: 'pg/enum@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/enum@1', 'PENDING'>;
+                  };
+                  readonly typeParams: { readonly typeName: 'group_request_status' };
+                  readonly many: false;
+                };
+                readonly toli_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly workers_required: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: {
+                readonly columns: readonly ['group_request_id'];
+                readonly name: 'group_hiring_requests_pkey';
+              };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'idx_group_requests_toli';
+                  readonly columns: readonly ['toli_id'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'group_hiring_requests';
+                    readonly columns: readonly ['employer_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'employer_profiles';
+                    readonly columns: readonly ['employer_id'];
+                  };
+                  readonly name: 'group_hiring_requests_employer_id_fkey';
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'group_hiring_requests';
+                    readonly columns: readonly ['job_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'jobs';
+                    readonly columns: readonly ['job_id'];
+                  };
+                  readonly name: 'group_hiring_requests_job_id_fkey';
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'group_hiring_requests';
+                    readonly columns: readonly ['toli_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'tolis';
+                    readonly columns: readonly ['toli_id'];
+                  };
+                  readonly name: 'group_hiring_requests_toli_id_fkey';
+                },
+              ];
+            };
+            readonly job_applications: {
+              columns: {
+                readonly application_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'gen_random_uuid()';
+                  };
+                  readonly many: false;
+                };
+                readonly applied_at: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly job_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly status: {
+                  readonly dataType: 'pg/enum';
+                  readonly codecId: 'pg/enum@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/enum@1', 'APPLIED'>;
+                  };
+                  readonly typeParams: { readonly typeName: 'application_status' };
+                  readonly many: false;
+                };
+                readonly toli_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly worker_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: {
+                readonly columns: readonly ['application_id'];
+                readonly name: 'job_applications_pkey';
+              };
+              uniques: readonly [
+                {
+                  readonly columns: readonly ['job_id', 'worker_id'];
+                  readonly name: 'uq_job_worker_application';
+                },
+              ];
+              indexes: readonly [
+                {
+                  readonly name: 'idx_applications_job_status';
+                  readonly columns: readonly ['job_id', 'status'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'idx_applications_worker';
+                  readonly columns: readonly ['worker_id'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'job_applications';
+                    readonly columns: readonly ['job_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'jobs';
+                    readonly columns: readonly ['job_id'];
+                  };
+                  readonly name: 'job_applications_job_id_fkey';
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'job_applications';
+                    readonly columns: readonly ['toli_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'tolis';
+                    readonly columns: readonly ['toli_id'];
+                  };
+                  readonly name: 'job_applications_toli_id_fkey';
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'job_applications';
+                    readonly columns: readonly ['worker_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'worker_profiles';
+                    readonly columns: readonly ['worker_id'];
+                  };
+                  readonly name: 'job_applications_worker_id_fkey';
+                },
+              ];
+            };
+            readonly jobs: {
+              columns: {
+                readonly address: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly created_at: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly description: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly employer_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly job_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'gen_random_uuid()';
+                  };
+                  readonly many: false;
+                };
+                readonly latitude: {
+                  readonly dataType: 'pg/float8';
+                  readonly codecId: 'pg/float8@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly longitude: {
+                  readonly dataType: 'pg/float8';
+                  readonly codecId: 'pg/float8@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly skill_required: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly start_time: {
+                  readonly dataType: 'pg/time';
+                  readonly codecId: 'pg/time-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly status: {
+                  readonly dataType: 'pg/enum';
+                  readonly codecId: 'pg/enum@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/enum@1', 'OPEN'>;
+                  };
+                  readonly typeParams: { readonly typeName: 'job_status' };
                   readonly many: false;
                 };
                 readonly title: {
@@ -409,21 +1745,41 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
-                readonly updatedAt: {
-                  readonly dataType: 'pg/timestamptz';
-                  readonly codecId: 'pg/timestamptz-date@1';
+                readonly wage_per_day: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric-bignumber@1';
                   readonly nullable: false;
-                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly work_date: {
+                  readonly dataType: 'pg/date';
+                  readonly codecId: 'pg/date-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly workers_needed: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
                   readonly many: false;
                 };
               };
-              primaryKey: { readonly columns: readonly ['id'] };
+              primaryKey: { readonly columns: readonly ['job_id']; readonly name: 'jobs_pkey' };
               uniques: readonly [];
               indexes: readonly [
                 {
-                  readonly name: 'Post_authorId_idx_e47547ed';
-                  readonly prefix: 'Post_authorId_idx';
-                  readonly columns: readonly ['authorId'];
+                  readonly name: 'idx_jobs_employer';
+                  readonly columns: readonly ['employer_id'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'idx_jobs_skill';
+                  readonly columns: readonly ['skill_required'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'idx_jobs_work_date_status';
+                  readonly columns: readonly ['work_date', 'status'];
                   readonly unique: false;
                 },
               ];
@@ -431,70 +1787,839 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Post';
-                    readonly columns: readonly ['authorId'];
+                    readonly tableName: 'jobs';
+                    readonly columns: readonly ['employer_id'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'User';
-                    readonly columns: readonly ['id'];
+                    readonly tableName: 'employer_profiles';
+                    readonly columns: readonly ['employer_id'];
                   };
+                  readonly name: 'jobs_employer_id_fkey';
                 },
               ];
             };
-            readonly User: {
+            readonly notifications: {
               columns: {
-                readonly createdAt: {
-                  readonly dataType: 'pg/timestamptz';
-                  readonly codecId: 'pg/timestamptz-date@1';
+                readonly channel: {
+                  readonly dataType: 'pg/enum';
+                  readonly codecId: 'pg/enum@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly typeName: 'notification_channel' };
+                  readonly many: false;
+                };
+                readonly created_at: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-date@1';
                   readonly nullable: false;
                   readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
                   readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
-                readonly email: {
+                readonly delivery_status: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
                   readonly many: false;
                 };
-                readonly id: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
+                readonly is_read: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
                   readonly nullable: false;
                   readonly default: {
-                    readonly kind: 'function';
-                    readonly expression: 'autoincrement()';
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
                   };
                   readonly many: false;
                 };
-                readonly name: {
+                readonly message: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
-                  readonly nullable: true;
-                  readonly many: false;
-                };
-                readonly updatedAt: {
-                  readonly dataType: 'pg/timestamptz';
-                  readonly codecId: 'pg/timestamptz-date@1';
                   readonly nullable: false;
-                  readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
-                readonly username: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: true;
+                readonly notification_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'gen_random_uuid()';
+                  };
+                  readonly many: false;
+                };
+                readonly user_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
                   readonly many: false;
                 };
               };
-              primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [{ readonly columns: readonly ['email'] }];
+              primaryKey: {
+                readonly columns: readonly ['notification_id'];
+                readonly name: 'notifications_pkey';
+              };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'idx_notifications_user_read';
+                  readonly columns: readonly ['user_id', 'is_read'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'notifications';
+                    readonly columns: readonly ['user_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['user_id'];
+                  };
+                  readonly name: 'notifications_user_id_fkey';
+                },
+              ];
+            };
+            readonly reports: {
+              columns: {
+                readonly created_at: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly details: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly reason: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly report_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'gen_random_uuid()';
+                  };
+                  readonly many: false;
+                };
+                readonly reported_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly reporter_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly resolved_at: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: {
+                readonly columns: readonly ['report_id'];
+                readonly name: 'reports_pkey';
+              };
+              uniques: readonly [];
+              indexes: readonly [];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'reports';
+                    readonly columns: readonly ['reported_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['user_id'];
+                  };
+                  readonly name: 'reports_reported_id_fkey';
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'reports';
+                    readonly columns: readonly ['reporter_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['user_id'];
+                  };
+                  readonly name: 'reports_reporter_id_fkey';
+                },
+              ];
+            };
+            readonly toli_members: {
+              columns: {
+                readonly joined_at: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly membership_status: {
+                  readonly dataType: 'pg/enum';
+                  readonly codecId: 'pg/enum@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/enum@1', 'PENDING'>;
+                  };
+                  readonly typeParams: { readonly typeName: 'membership_status' };
+                  readonly many: false;
+                };
+                readonly toli_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly toli_member_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'gen_random_uuid()';
+                  };
+                  readonly many: false;
+                };
+                readonly worker_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: {
+                readonly columns: readonly ['toli_member_id'];
+                readonly name: 'toli_members_pkey';
+              };
+              uniques: readonly [
+                {
+                  readonly columns: readonly ['toli_id', 'worker_id'];
+                  readonly name: 'uq_toli_member';
+                },
+              ];
+              indexes: readonly [
+                {
+                  readonly name: 'idx_toli_members_worker';
+                  readonly columns: readonly ['worker_id'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'toli_members';
+                    readonly columns: readonly ['toli_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'tolis';
+                    readonly columns: readonly ['toli_id'];
+                  };
+                  readonly name: 'toli_members_toli_id_fkey';
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'toli_members';
+                    readonly columns: readonly ['worker_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'worker_profiles';
+                    readonly columns: readonly ['worker_id'];
+                  };
+                  readonly name: 'toli_members_worker_id_fkey';
+                },
+              ];
+            };
+            readonly tolis: {
+              columns: {
+                readonly area: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly created_at: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly description: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly latitude: {
+                  readonly dataType: 'pg/float8';
+                  readonly codecId: 'pg/float8@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly leader_worker_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly longitude: {
+                  readonly dataType: 'pg/float8';
+                  readonly codecId: 'pg/float8@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly member_limit: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly primary_skill: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly status: {
+                  readonly dataType: 'pg/enum';
+                  readonly codecId: 'pg/enum@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/enum@1', 'ACTIVE'>;
+                  };
+                  readonly typeParams: { readonly typeName: 'toli_status' };
+                  readonly many: false;
+                };
+                readonly toli_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'gen_random_uuid()';
+                  };
+                  readonly many: false;
+                };
+                readonly toli_name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['toli_id']; readonly name: 'tolis_pkey' };
+              uniques: readonly [];
+              indexes: readonly [];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'tolis';
+                    readonly columns: readonly ['leader_worker_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'worker_profiles';
+                    readonly columns: readonly ['worker_id'];
+                  };
+                  readonly name: 'tolis_leader_worker_id_fkey';
+                },
+              ];
+            };
+            readonly users: {
+              columns: {
+                readonly account_status: {
+                  readonly dataType: 'pg/enum';
+                  readonly codecId: 'pg/enum@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/enum@1', 'ACTIVE'>;
+                  };
+                  readonly typeParams: { readonly typeName: 'account_status' };
+                  readonly many: false;
+                };
+                readonly created_at: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly is_verified: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
+                  };
+                  readonly many: false;
+                };
+                readonly phone_number: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly preferred_lang: {
+                  readonly dataType: 'pg/enum';
+                  readonly codecId: 'pg/enum@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/enum@1', 'EN'>;
+                  };
+                  readonly typeParams: { readonly typeName: 'language_code' };
+                  readonly many: false;
+                };
+                readonly push_enabled: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
+                  };
+                  readonly many: false;
+                };
+                readonly role: {
+                  readonly dataType: 'pg/enum';
+                  readonly codecId: 'pg/enum@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly typeName: 'user_role' };
+                  readonly many: false;
+                };
+                readonly sms_enabled: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
+                  };
+                  readonly many: false;
+                };
+                readonly supabase_uid: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly user_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'gen_random_uuid()';
+                  };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['user_id']; readonly name: 'users_pkey' };
+              uniques: readonly [
+                {
+                  readonly columns: readonly ['phone_number'];
+                  readonly name: 'users_phone_number_key';
+                },
+                {
+                  readonly columns: readonly ['supabase_uid'];
+                  readonly name: 'users_supabase_uid_key';
+                },
+              ];
               indexes: readonly [];
               foreignKeys: readonly [];
             };
+            readonly wage_passbook: {
+              columns: {
+                readonly amount_inr: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric-bignumber@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly attendance_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly corrects_ledger_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly employer_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly ledger_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'gen_random_uuid()';
+                  };
+                  readonly many: false;
+                };
+                readonly note: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly payment_mode: {
+                  readonly dataType: 'pg/enum';
+                  readonly codecId: 'pg/enum@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly typeName: 'payment_mode' };
+                  readonly many: false;
+                };
+                readonly payment_status: {
+                  readonly dataType: 'pg/enum';
+                  readonly codecId: 'pg/enum@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/enum@1', 'PENDING_CONFIRMATION'>;
+                  };
+                  readonly typeParams: { readonly typeName: 'payment_status' };
+                  readonly many: false;
+                };
+                readonly recorded_at: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly upi_ref_no: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly worker_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: {
+                readonly columns: readonly ['ledger_id'];
+                readonly name: 'wage_passbook_pkey';
+              };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'idx_wage_worker_recorded';
+                  readonly columns: readonly [
+                    'worker_id',
+                    { readonly name: 'recorded_at'; readonly direction: 'desc' },
+                  ];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'wage_passbook';
+                    readonly columns: readonly ['attendance_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'attendance_logs';
+                    readonly columns: readonly ['attendance_id'];
+                  };
+                  readonly name: 'wage_passbook_attendance_id_fkey';
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'wage_passbook';
+                    readonly columns: readonly ['corrects_ledger_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'wage_passbook';
+                    readonly columns: readonly ['ledger_id'];
+                  };
+                  readonly name: 'wage_passbook_corrects_ledger_id_fkey';
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'wage_passbook';
+                    readonly columns: readonly ['employer_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'employer_profiles';
+                    readonly columns: readonly ['employer_id'];
+                  };
+                  readonly name: 'wage_passbook_employer_id_fkey';
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'wage_passbook';
+                    readonly columns: readonly ['worker_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'worker_profiles';
+                    readonly columns: readonly ['worker_id'];
+                  };
+                  readonly name: 'wage_passbook_worker_id_fkey';
+                },
+              ];
+            };
+            readonly worker_profiles: {
+              columns: {
+                readonly availability_status: {
+                  readonly dataType: 'pg/enum';
+                  readonly codecId: 'pg/enum@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/enum@1', 'AVAILABLE'>;
+                  };
+                  readonly typeParams: { readonly typeName: 'availability_status' };
+                  readonly many: false;
+                };
+                readonly avg_rating: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric-bignumber@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/numeric-bignumber@1', '0'>;
+                  };
+                  readonly many: false;
+                };
+                readonly daily_wage_rate: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric-bignumber@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly experience_years: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly full_name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly latitude: {
+                  readonly dataType: 'pg/float8';
+                  readonly codecId: 'pg/float8@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly longitude: {
+                  readonly dataType: 'pg/float8';
+                  readonly codecId: 'pg/float8@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly photo_url: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly primary_skill: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly qr_token: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly skill_tags: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', readonly []>;
+                  };
+                  readonly many: { readonly elementNullable: true };
+                };
+                readonly upi_id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly worker_id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: {
+                readonly columns: readonly ['worker_id'];
+                readonly name: 'worker_profiles_pkey';
+              };
+              uniques: readonly [
+                {
+                  readonly columns: readonly ['qr_token'];
+                  readonly name: 'worker_profiles_qr_token_key';
+                },
+              ];
+              indexes: readonly [];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'worker_profiles';
+                    readonly columns: readonly ['worker_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'users';
+                    readonly columns: readonly ['user_id'];
+                  };
+                  readonly name: 'worker_profiles_worker_id_fkey';
+                },
+              ];
+            };
+          };
+          readonly valueSet: {
+            readonly AccountStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['ACTIVE', 'DISABLED'];
+            };
+            readonly ApplicationStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly [
+                'APPLIED',
+                'OFFERED',
+                'DECLINED',
+                'ACCEPTED',
+                'REJECTED',
+                'WITHDRAWN',
+              ];
+            };
+            readonly AttendanceStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['PENDING', 'CHECKED_IN', 'COMPLETED'];
+            };
+            readonly AvailabilityStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['AVAILABLE', 'BUSY', 'UNAVAILABLE'];
+            };
+            readonly EmployerType: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['HOUSEHOLD', 'CONTRACTOR', 'INDUSTRY'];
+            };
+            readonly GroupRequestStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['PENDING', 'ACCEPTED', 'REJECTED'];
+            };
+            readonly JobStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['OPEN', 'FILLED', 'CLOSED', 'COMPLETED', 'CANCELLED'];
+            };
+            readonly LanguageCode: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['EN', 'HI', 'MR'];
+            };
+            readonly MembershipStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['PENDING', 'ACTIVE', 'REMOVED'];
+            };
+            readonly NotificationChannel: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['PUSH', 'SMS'];
+            };
+            readonly PaymentMode: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['UPI', 'CASH'];
+            };
+            readonly PaymentStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['PENDING_CONFIRMATION', 'CONFIRMED', 'DISPUTED'];
+            };
+            readonly RecordType: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['RATING', 'DISPUTE'];
+            };
+            readonly ResolutionStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['OPEN', 'UNDER_REVIEW', 'RESOLVED', 'REJECTED'];
+            };
+            readonly ToliStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['ACTIVE', 'INACTIVE'];
+            };
+            readonly TrustBadgeStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['PENDING', 'VERIFIED', 'REJECTED'];
+            };
+            readonly UserRole: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['WORKER', 'EMPLOYER', 'ADMIN'];
+            };
           };
         };
+      };
+      readonly vault: {
+        readonly id: 'vault';
+        readonly kind: 'postgres-schema';
+        readonly entries: { readonly table: {} };
       };
     };
     readonly storageHash: StorageHash;
@@ -504,20 +2629,328 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
-    readonly Post: { readonly namespace: 'public' & NamespaceId; readonly model: 'Post' };
-    readonly User: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+    readonly attendance_logs: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'AttendanceLogs';
+    };
+    readonly audit_logs: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'AuditLogs';
+    };
+    readonly dispute_messages: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'DisputeMessages';
+    };
+    readonly disputes_ratings: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'DisputesRatings';
+    };
+    readonly employer_profiles: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'EmployerProfiles';
+    };
+    readonly fcm_tokens: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'FcmTokens';
+    };
+    readonly group_hiring_requests: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'GroupHiringRequests';
+    };
+    readonly job_applications: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'JobApplications';
+    };
+    readonly jobs: { readonly namespace: 'public' & NamespaceId; readonly model: 'Jobs' };
+    readonly notifications: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'Notifications';
+    };
+    readonly reports: { readonly namespace: 'public' & NamespaceId; readonly model: 'Reports' };
+    readonly toli_members: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'ToliMembers';
+    };
+    readonly tolis: { readonly namespace: 'public' & NamespaceId; readonly model: 'Tolis' };
+    readonly users: { readonly namespace: 'public' & NamespaceId; readonly model: 'Users' };
+    readonly wage_passbook: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'WagePassbook';
+    };
+    readonly worker_profiles: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'WorkerProfiles';
+    };
   };
   readonly domain: {
     readonly namespaces: {
       readonly public: {
         readonly models: {
-          readonly Post: {
+          readonly AttendanceLogs: {
             readonly fields: {
-              readonly authorId: {
+              readonly attendanceId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly checkInTime: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly checkOutTime: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly eveningOtpAttempts: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
-              readonly content: {
+              readonly eveningOtpHash: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly jobId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly morningOtpAttempts: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly morningOtpHash: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly otpExpiresAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly status: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/enum@1';
+                  readonly typeParams: { readonly typeName: 'attendance_status' };
+                };
+              };
+              readonly workerId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+            };
+            readonly relations: {
+              readonly disputesRatings: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'DisputesRatings';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['attendanceId'];
+                  readonly targetFields: readonly ['attendanceId'];
+                };
+              };
+              readonly job: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'Jobs' };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['jobId'];
+                  readonly targetFields: readonly ['jobId'];
+                };
+              };
+              readonly wagePassbooks: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'WagePassbook';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['attendanceId'];
+                  readonly targetFields: readonly ['attendanceId'];
+                };
+              };
+              readonly worker: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'WorkerProfiles';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['workerId'];
+                  readonly targetFields: readonly ['workerId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'attendance_logs';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly attendanceId: { readonly column: 'attendance_id' };
+                readonly checkInTime: { readonly column: 'check_in_time' };
+                readonly checkOutTime: { readonly column: 'check_out_time' };
+                readonly eveningOtpAttempts: { readonly column: 'evening_otp_attempts' };
+                readonly eveningOtpHash: { readonly column: 'evening_otp_hash' };
+                readonly jobId: { readonly column: 'job_id' };
+                readonly morningOtpAttempts: { readonly column: 'morning_otp_attempts' };
+                readonly morningOtpHash: { readonly column: 'morning_otp_hash' };
+                readonly otpExpiresAt: { readonly column: 'otp_expires_at' };
+                readonly status: { readonly column: 'status' };
+                readonly workerId: { readonly column: 'worker_id' };
+              };
+            };
+          };
+          readonly AuditLogs: {
+            readonly fields: {
+              readonly action: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly actorId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly auditLogId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly reason: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly targetId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+            };
+            readonly relations: {
+              readonly actor: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Users';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['actorId'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'audit_logs';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly action: { readonly column: 'action' };
+                readonly actorId: { readonly column: 'actor_id' };
+                readonly auditLogId: { readonly column: 'audit_log_id' };
+                readonly createdAt: { readonly column: 'created_at' };
+                readonly reason: { readonly column: 'reason' };
+                readonly targetId: { readonly column: 'target_id' };
+              };
+            };
+          };
+          readonly DisputeMessages: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly disputeId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly disputeMessageId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly message: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly photoPath: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly senderId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+            };
+            readonly relations: {
+              readonly dispute: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'DisputesRatings';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['disputeId'];
+                  readonly targetFields: readonly ['recordId'];
+                };
+              };
+              readonly sender: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Users';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['senderId'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'dispute_messages';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'created_at' };
+                readonly disputeId: { readonly column: 'dispute_id' };
+                readonly disputeMessageId: { readonly column: 'dispute_message_id' };
+                readonly message: { readonly column: 'message' };
+                readonly photoPath: { readonly column: 'photo_path' };
+                readonly senderId: { readonly column: 'sender_id' };
+              };
+            };
+          };
+          readonly DisputesRatings: {
+            readonly fields: {
+              readonly adminNotes: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly attendanceId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly comment: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
@@ -525,106 +2958,1458 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: {
                   readonly kind: 'scalar';
-                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly codecId: 'pg/timestamp-date@1';
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
-              readonly id: {
+              readonly disputeReason: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly jobId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly ledgerId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly raisedById: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly ratingScore: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly ratingTags: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+                readonly many: { readonly elementNullable: true };
+              };
+              readonly recordId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly recordType: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/enum@1';
+                  readonly typeParams: { readonly typeName: 'record_type' };
+                };
+              };
+              readonly resolutionStatus: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/enum@1';
+                  readonly typeParams: { readonly typeName: 'resolution_status' };
+                };
+              };
+              readonly targetUserId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+            };
+            readonly relations: {
+              readonly attendance: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AttendanceLogs';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['attendanceId'];
+                  readonly targetFields: readonly ['attendanceId'];
+                };
+              };
+              readonly disputeMessages: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'DisputeMessages';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['recordId'];
+                  readonly targetFields: readonly ['disputeId'];
+                };
+              };
+              readonly job: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'Jobs' };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['jobId'];
+                  readonly targetFields: readonly ['jobId'];
+                };
+              };
+              readonly ledger: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'WagePassbook';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['ledgerId'];
+                  readonly targetFields: readonly ['ledgerId'];
+                };
+              };
+              readonly raisedBy: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Users';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['raisedById'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
+              readonly targetUser: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Users';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['targetUserId'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'disputes_ratings';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly adminNotes: { readonly column: 'admin_notes' };
+                readonly attendanceId: { readonly column: 'attendance_id' };
+                readonly comment: { readonly column: 'comment' };
+                readonly createdAt: { readonly column: 'created_at' };
+                readonly disputeReason: { readonly column: 'dispute_reason' };
+                readonly jobId: { readonly column: 'job_id' };
+                readonly ledgerId: { readonly column: 'ledger_id' };
+                readonly raisedById: { readonly column: 'raised_by_id' };
+                readonly ratingScore: { readonly column: 'rating_score' };
+                readonly ratingTags: { readonly column: 'rating_tags' };
+                readonly recordId: { readonly column: 'record_id' };
+                readonly recordType: { readonly column: 'record_type' };
+                readonly resolutionStatus: { readonly column: 'resolution_status' };
+                readonly targetUserId: { readonly column: 'target_user_id' };
+              };
+            };
+          };
+          readonly EmployerProfiles: {
+            readonly fields: {
+              readonly address: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly avgRating: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/numeric-bignumber@1';
+                };
+              };
+              readonly businessOrName: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly businessProofUrl: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly employerId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly employerType: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/enum@1';
+                  readonly typeParams: { readonly typeName: 'employer_type' };
+                };
+              };
+              readonly idProofUrl: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly rejectionReason: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly trustBadgeStatus: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/enum@1';
+                  readonly typeParams: { readonly typeName: 'trust_badge_status' };
+                };
+              };
+            };
+            readonly relations: {
+              readonly employer: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Users';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['employerId'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
+              readonly groupHiringRequests: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'GroupHiringRequests';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['employerId'];
+                  readonly targetFields: readonly ['employerId'];
+                };
+              };
+              readonly jobs: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'Jobs' };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['employerId'];
+                  readonly targetFields: readonly ['employerId'];
+                };
+              };
+              readonly wagePassbooks: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'WagePassbook';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['employerId'];
+                  readonly targetFields: readonly ['employerId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'employer_profiles';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly address: { readonly column: 'address' };
+                readonly avgRating: { readonly column: 'avg_rating' };
+                readonly businessOrName: { readonly column: 'business_or_name' };
+                readonly businessProofUrl: { readonly column: 'business_proof_url' };
+                readonly employerId: { readonly column: 'employer_id' };
+                readonly employerType: { readonly column: 'employer_type' };
+                readonly idProofUrl: { readonly column: 'id_proof_url' };
+                readonly rejectionReason: { readonly column: 'rejection_reason' };
+                readonly trustBadgeStatus: { readonly column: 'trust_badge_status' };
+              };
+            };
+          };
+          readonly FcmTokens: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly token: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly tokenId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+            };
+            readonly relations: {
+              readonly user: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Users';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'fcm_tokens';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'created_at' };
+                readonly token: { readonly column: 'token' };
+                readonly tokenId: { readonly column: 'token_id' };
+                readonly userId: { readonly column: 'user_id' };
+              };
+            };
+          };
+          readonly GroupHiringRequests: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly employerId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly groupRequestId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly jobId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly requestStatus: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/enum@1';
+                  readonly typeParams: { readonly typeName: 'group_request_status' };
+                };
+              };
+              readonly toliId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly workersRequired: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+            };
+            readonly relations: {
+              readonly employer: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'EmployerProfiles';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['employerId'];
+                  readonly targetFields: readonly ['employerId'];
+                };
+              };
+              readonly job: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'Jobs' };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['jobId'];
+                  readonly targetFields: readonly ['jobId'];
+                };
+              };
+              readonly toli: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Tolis';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['toliId'];
+                  readonly targetFields: readonly ['toliId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'group_hiring_requests';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'created_at' };
+                readonly employerId: { readonly column: 'employer_id' };
+                readonly groupRequestId: { readonly column: 'group_request_id' };
+                readonly jobId: { readonly column: 'job_id' };
+                readonly requestStatus: { readonly column: 'request_status' };
+                readonly toliId: { readonly column: 'toli_id' };
+                readonly workersRequired: { readonly column: 'workers_required' };
+              };
+            };
+          };
+          readonly JobApplications: {
+            readonly fields: {
+              readonly applicationId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly appliedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly jobId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly status: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/enum@1';
+                  readonly typeParams: { readonly typeName: 'application_status' };
+                };
+              };
+              readonly toliId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly workerId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+            };
+            readonly relations: {
+              readonly job: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'Jobs' };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['jobId'];
+                  readonly targetFields: readonly ['jobId'];
+                };
+              };
+              readonly toli: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Tolis';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['toliId'];
+                  readonly targetFields: readonly ['toliId'];
+                };
+              };
+              readonly worker: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'WorkerProfiles';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['workerId'];
+                  readonly targetFields: readonly ['workerId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'job_applications';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly applicationId: { readonly column: 'application_id' };
+                readonly appliedAt: { readonly column: 'applied_at' };
+                readonly jobId: { readonly column: 'job_id' };
+                readonly status: { readonly column: 'status' };
+                readonly toliId: { readonly column: 'toli_id' };
+                readonly workerId: { readonly column: 'worker_id' };
+              };
+            };
+          };
+          readonly Jobs: {
+            readonly fields: {
+              readonly address: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly description: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly employerId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly jobId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly latitude: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
+              };
+              readonly longitude: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
+              };
+              readonly skillRequired: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly startTime: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/time-string@1' };
+              };
+              readonly status: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/enum@1';
+                  readonly typeParams: { readonly typeName: 'job_status' };
+                };
               };
               readonly title: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly updatedAt: {
+              readonly wagePerDay: {
                 readonly nullable: false;
                 readonly type: {
                   readonly kind: 'scalar';
-                  readonly codecId: 'pg/timestamptz-date@1';
-                  readonly typeParams: { readonly precision: 3 };
+                  readonly codecId: 'pg/numeric-bignumber@1';
                 };
+              };
+              readonly workDate: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/date-string@1' };
+              };
+              readonly workersNeeded: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
             };
             readonly relations: {
-              readonly author: {
-                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+              readonly attendanceLogs: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AttendanceLogs';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['jobId'];
+                  readonly targetFields: readonly ['jobId'];
+                };
+              };
+              readonly disputesRatings: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'DisputesRatings';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['jobId'];
+                  readonly targetFields: readonly ['jobId'];
+                };
+              };
+              readonly employer: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'EmployerProfiles';
+                };
                 readonly cardinality: 'N:1';
                 readonly nullable: false;
                 readonly on: {
-                  readonly localFields: readonly ['authorId'];
-                  readonly targetFields: readonly ['id'];
+                  readonly localFields: readonly ['employerId'];
+                  readonly targetFields: readonly ['employerId'];
+                };
+              };
+              readonly groupHiringRequests: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'GroupHiringRequests';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['jobId'];
+                  readonly targetFields: readonly ['jobId'];
+                };
+              };
+              readonly jobApplications: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'JobApplications';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['jobId'];
+                  readonly targetFields: readonly ['jobId'];
                 };
               };
             };
             readonly storage: {
-              readonly table: 'Post';
+              readonly table: 'jobs';
               readonly namespaceId: 'public';
               readonly fields: {
-                readonly authorId: { readonly column: 'authorId' };
-                readonly content: { readonly column: 'content' };
-                readonly createdAt: { readonly column: 'createdAt' };
-                readonly id: { readonly column: 'id' };
+                readonly address: { readonly column: 'address' };
+                readonly createdAt: { readonly column: 'created_at' };
+                readonly description: { readonly column: 'description' };
+                readonly employerId: { readonly column: 'employer_id' };
+                readonly jobId: { readonly column: 'job_id' };
+                readonly latitude: { readonly column: 'latitude' };
+                readonly longitude: { readonly column: 'longitude' };
+                readonly skillRequired: { readonly column: 'skill_required' };
+                readonly startTime: { readonly column: 'start_time' };
+                readonly status: { readonly column: 'status' };
                 readonly title: { readonly column: 'title' };
-                readonly updatedAt: { readonly column: 'updatedAt' };
+                readonly wagePerDay: { readonly column: 'wage_per_day' };
+                readonly workDate: { readonly column: 'work_date' };
+                readonly workersNeeded: { readonly column: 'workers_needed' };
               };
             };
           };
-          readonly User: {
+          readonly Notifications: {
+            readonly fields: {
+              readonly channel: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/enum@1';
+                  readonly typeParams: { readonly typeName: 'notification_channel' };
+                };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly deliveryStatus: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly isRead: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly message: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly notificationId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+            };
+            readonly relations: {
+              readonly user: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Users';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'notifications';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly channel: { readonly column: 'channel' };
+                readonly createdAt: { readonly column: 'created_at' };
+                readonly deliveryStatus: { readonly column: 'delivery_status' };
+                readonly isRead: { readonly column: 'is_read' };
+                readonly message: { readonly column: 'message' };
+                readonly notificationId: { readonly column: 'notification_id' };
+                readonly userId: { readonly column: 'user_id' };
+              };
+            };
+          };
+          readonly Reports: {
             readonly fields: {
               readonly createdAt: {
                 readonly nullable: false;
                 readonly type: {
                   readonly kind: 'scalar';
-                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly codecId: 'pg/timestamp-date@1';
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
-              readonly email: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly id: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
-              };
-              readonly name: {
+              readonly details: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly updatedAt: {
+              readonly reason: {
                 readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly reportId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly reportedId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly reporterId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly resolvedAt: {
+                readonly nullable: true;
                 readonly type: {
                   readonly kind: 'scalar';
-                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly codecId: 'pg/timestamp-date@1';
                   readonly typeParams: { readonly precision: 3 };
                 };
-              };
-              readonly username: {
-                readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
             };
             readonly relations: {
-              readonly posts: {
-                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'Post' };
-                readonly cardinality: '1:N';
+              readonly reported: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Users';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
                 readonly on: {
-                  readonly localFields: readonly ['id'];
-                  readonly targetFields: readonly ['authorId'];
+                  readonly localFields: readonly ['reportedId'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
+              readonly reporter: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Users';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['reporterId'];
+                  readonly targetFields: readonly ['userId'];
                 };
               };
             };
             readonly storage: {
-              readonly table: 'User';
+              readonly table: 'reports';
               readonly namespaceId: 'public';
               readonly fields: {
-                readonly createdAt: { readonly column: 'createdAt' };
-                readonly email: { readonly column: 'email' };
-                readonly id: { readonly column: 'id' };
-                readonly name: { readonly column: 'name' };
-                readonly updatedAt: { readonly column: 'updatedAt' };
-                readonly username: { readonly column: 'username' };
+                readonly createdAt: { readonly column: 'created_at' };
+                readonly details: { readonly column: 'details' };
+                readonly reason: { readonly column: 'reason' };
+                readonly reportId: { readonly column: 'report_id' };
+                readonly reportedId: { readonly column: 'reported_id' };
+                readonly reporterId: { readonly column: 'reporter_id' };
+                readonly resolvedAt: { readonly column: 'resolved_at' };
+              };
+            };
+          };
+          readonly ToliMembers: {
+            readonly fields: {
+              readonly joinedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly membershipStatus: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/enum@1';
+                  readonly typeParams: { readonly typeName: 'membership_status' };
+                };
+              };
+              readonly toliId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly toliMemberId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly workerId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+            };
+            readonly relations: {
+              readonly toli: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Tolis';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['toliId'];
+                  readonly targetFields: readonly ['toliId'];
+                };
+              };
+              readonly worker: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'WorkerProfiles';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['workerId'];
+                  readonly targetFields: readonly ['workerId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'toli_members';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly joinedAt: { readonly column: 'joined_at' };
+                readonly membershipStatus: { readonly column: 'membership_status' };
+                readonly toliId: { readonly column: 'toli_id' };
+                readonly toliMemberId: { readonly column: 'toli_member_id' };
+                readonly workerId: { readonly column: 'worker_id' };
+              };
+            };
+          };
+          readonly Tolis: {
+            readonly fields: {
+              readonly area: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly description: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly latitude: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
+              };
+              readonly leaderWorkerId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly longitude: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
+              };
+              readonly memberLimit: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly primarySkill: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly status: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/enum@1';
+                  readonly typeParams: { readonly typeName: 'toli_status' };
+                };
+              };
+              readonly toliId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly toliName: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly groupHiringRequests: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'GroupHiringRequests';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['toliId'];
+                  readonly targetFields: readonly ['toliId'];
+                };
+              };
+              readonly jobApplications: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'JobApplications';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['toliId'];
+                  readonly targetFields: readonly ['toliId'];
+                };
+              };
+              readonly leaderWorker: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'WorkerProfiles';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['leaderWorkerId'];
+                  readonly targetFields: readonly ['workerId'];
+                };
+              };
+              readonly toliMembers: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ToliMembers';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['toliId'];
+                  readonly targetFields: readonly ['toliId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'tolis';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly area: { readonly column: 'area' };
+                readonly createdAt: { readonly column: 'created_at' };
+                readonly description: { readonly column: 'description' };
+                readonly latitude: { readonly column: 'latitude' };
+                readonly leaderWorkerId: { readonly column: 'leader_worker_id' };
+                readonly longitude: { readonly column: 'longitude' };
+                readonly memberLimit: { readonly column: 'member_limit' };
+                readonly primarySkill: { readonly column: 'primary_skill' };
+                readonly status: { readonly column: 'status' };
+                readonly toliId: { readonly column: 'toli_id' };
+                readonly toliName: { readonly column: 'toli_name' };
+              };
+            };
+          };
+          readonly Users: {
+            readonly fields: {
+              readonly accountStatus: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/enum@1';
+                  readonly typeParams: { readonly typeName: 'account_status' };
+                };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly isVerified: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly phoneNumber: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly preferredLang: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/enum@1';
+                  readonly typeParams: { readonly typeName: 'language_code' };
+                };
+              };
+              readonly pushEnabled: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly role: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/enum@1';
+                  readonly typeParams: { readonly typeName: 'user_role' };
+                };
+              };
+              readonly smsEnabled: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly supabaseUid: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+            };
+            readonly relations: {
+              readonly auditLogs: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AuditLogs';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['actorId'];
+                };
+              };
+              readonly disputeMessages: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'DisputeMessages';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['senderId'];
+                };
+              };
+              readonly disputesRatings: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'DisputesRatings';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['raisedById'];
+                };
+              };
+              readonly disputesRatingsDisputesRatings: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'DisputesRatings';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['targetUserId'];
+                };
+              };
+              readonly employerProfiles: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'EmployerProfiles';
+                };
+                readonly cardinality: '1:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['employerId'];
+                };
+              };
+              readonly fcmTokens: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'FcmTokens';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
+              readonly notifications: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Notifications';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
+              readonly reports: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Reports';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['reportedId'];
+                };
+              };
+              readonly reportsReports: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Reports';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['reporterId'];
+                };
+              };
+              readonly workerProfiles: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'WorkerProfiles';
+                };
+                readonly cardinality: '1:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['workerId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'users';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly accountStatus: { readonly column: 'account_status' };
+                readonly createdAt: { readonly column: 'created_at' };
+                readonly isVerified: { readonly column: 'is_verified' };
+                readonly phoneNumber: { readonly column: 'phone_number' };
+                readonly preferredLang: { readonly column: 'preferred_lang' };
+                readonly pushEnabled: { readonly column: 'push_enabled' };
+                readonly role: { readonly column: 'role' };
+                readonly smsEnabled: { readonly column: 'sms_enabled' };
+                readonly supabaseUid: { readonly column: 'supabase_uid' };
+                readonly userId: { readonly column: 'user_id' };
+              };
+            };
+          };
+          readonly WagePassbook: {
+            readonly fields: {
+              readonly amountInr: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/numeric-bignumber@1';
+                };
+              };
+              readonly attendanceId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly correctsLedgerId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly employerId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly ledgerId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly note: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly paymentMode: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/enum@1';
+                  readonly typeParams: { readonly typeName: 'payment_mode' };
+                };
+              };
+              readonly paymentStatus: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/enum@1';
+                  readonly typeParams: { readonly typeName: 'payment_status' };
+                };
+              };
+              readonly recordedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly upiRefNo: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly workerId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+            };
+            readonly relations: {
+              readonly attendance: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AttendanceLogs';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['attendanceId'];
+                  readonly targetFields: readonly ['attendanceId'];
+                };
+              };
+              readonly correctsLedger: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'WagePassbook';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['correctsLedgerId'];
+                  readonly targetFields: readonly ['ledgerId'];
+                };
+              };
+              readonly disputesRatings: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'DisputesRatings';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['ledgerId'];
+                  readonly targetFields: readonly ['ledgerId'];
+                };
+              };
+              readonly employer: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'EmployerProfiles';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['employerId'];
+                  readonly targetFields: readonly ['employerId'];
+                };
+              };
+              readonly wagePassbooks: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'WagePassbook';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['ledgerId'];
+                  readonly targetFields: readonly ['correctsLedgerId'];
+                };
+              };
+              readonly worker: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'WorkerProfiles';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['workerId'];
+                  readonly targetFields: readonly ['workerId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'wage_passbook';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly amountInr: { readonly column: 'amount_inr' };
+                readonly attendanceId: { readonly column: 'attendance_id' };
+                readonly correctsLedgerId: { readonly column: 'corrects_ledger_id' };
+                readonly employerId: { readonly column: 'employer_id' };
+                readonly ledgerId: { readonly column: 'ledger_id' };
+                readonly note: { readonly column: 'note' };
+                readonly paymentMode: { readonly column: 'payment_mode' };
+                readonly paymentStatus: { readonly column: 'payment_status' };
+                readonly recordedAt: { readonly column: 'recorded_at' };
+                readonly upiRefNo: { readonly column: 'upi_ref_no' };
+                readonly workerId: { readonly column: 'worker_id' };
+              };
+            };
+          };
+          readonly WorkerProfiles: {
+            readonly fields: {
+              readonly availabilityStatus: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/enum@1';
+                  readonly typeParams: { readonly typeName: 'availability_status' };
+                };
+              };
+              readonly avgRating: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/numeric-bignumber@1';
+                };
+              };
+              readonly dailyWageRate: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/numeric-bignumber@1';
+                };
+              };
+              readonly experienceYears: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly fullName: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly latitude: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
+              };
+              readonly longitude: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
+              };
+              readonly photoUrl: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly primarySkill: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly qrToken: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly skillTags: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+                readonly many: { readonly elementNullable: true };
+              };
+              readonly upiId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly workerId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+            };
+            readonly relations: {
+              readonly attendanceLogs: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AttendanceLogs';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['workerId'];
+                  readonly targetFields: readonly ['workerId'];
+                };
+              };
+              readonly jobApplications: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'JobApplications';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['workerId'];
+                  readonly targetFields: readonly ['workerId'];
+                };
+              };
+              readonly toliMembers: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ToliMembers';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['workerId'];
+                  readonly targetFields: readonly ['workerId'];
+                };
+              };
+              readonly tolis: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Tolis';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['workerId'];
+                  readonly targetFields: readonly ['leaderWorkerId'];
+                };
+              };
+              readonly wagePassbooks: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'WagePassbook';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['workerId'];
+                  readonly targetFields: readonly ['workerId'];
+                };
+              };
+              readonly worker: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Users';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['workerId'];
+                  readonly targetFields: readonly ['userId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'worker_profiles';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly availabilityStatus: { readonly column: 'availability_status' };
+                readonly avgRating: { readonly column: 'avg_rating' };
+                readonly dailyWageRate: { readonly column: 'daily_wage_rate' };
+                readonly experienceYears: { readonly column: 'experience_years' };
+                readonly fullName: { readonly column: 'full_name' };
+                readonly latitude: { readonly column: 'latitude' };
+                readonly longitude: { readonly column: 'longitude' };
+                readonly photoUrl: { readonly column: 'photo_url' };
+                readonly primarySkill: { readonly column: 'primary_skill' };
+                readonly qrToken: { readonly column: 'qr_token' };
+                readonly skillTags: { readonly column: 'skill_tags' };
+                readonly upiId: { readonly column: 'upi_id' };
+                readonly workerId: { readonly column: 'worker_id' };
               };
             };
           };
@@ -658,71 +4443,6 @@ type ContractBase = Omit<
     | 'db.scalarList'
   )[];
   readonly extensions: {};
-  readonly execution: {
-    readonly executionHash: ExecutionHash;
-    readonly mutations: {
-      readonly defaults: readonly [
-        {
-          readonly onCreate: {
-            readonly id: 'timestampNow';
-            readonly kind: 'generator';
-            readonly params: { readonly precision: 3 };
-          };
-          readonly ref: {
-            readonly entry: 'Post';
-            readonly field: 'createdAt';
-            readonly namespace: 'public';
-          };
-        },
-        {
-          readonly onCreate: {
-            readonly id: 'timestampNow';
-            readonly kind: 'generator';
-            readonly params: { readonly precision: 3 };
-          };
-          readonly onUpdate: {
-            readonly id: 'timestampNow';
-            readonly kind: 'generator';
-            readonly params: { readonly precision: 3 };
-          };
-          readonly ref: {
-            readonly entry: 'Post';
-            readonly field: 'updatedAt';
-            readonly namespace: 'public';
-          };
-        },
-        {
-          readonly onCreate: {
-            readonly id: 'timestampNow';
-            readonly kind: 'generator';
-            readonly params: { readonly precision: 3 };
-          };
-          readonly ref: {
-            readonly entry: 'User';
-            readonly field: 'createdAt';
-            readonly namespace: 'public';
-          };
-        },
-        {
-          readonly onCreate: {
-            readonly id: 'timestampNow';
-            readonly kind: 'generator';
-            readonly params: { readonly precision: 3 };
-          };
-          readonly onUpdate: {
-            readonly id: 'timestampNow';
-            readonly kind: 'generator';
-            readonly params: { readonly precision: 3 };
-          };
-          readonly ref: {
-            readonly entry: 'User';
-            readonly field: 'updatedAt';
-            readonly namespace: 'public';
-          };
-        },
-      ];
-    };
-  };
   readonly meta: {};
   readonly profileHash: ProfileHash;
 };

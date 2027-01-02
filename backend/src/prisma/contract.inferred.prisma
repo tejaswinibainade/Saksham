@@ -1,0 +1,469 @@
+// use prisma-8
+// Contract inferred from the live database schema. Edit as needed, then run `prisma contract emit`.
+
+capabilities {
+  +postgres17
+  +postgresDriver
+}
+
+namespace extensions {
+  extension pg_stat_statements {
+  }
+
+  extension pgcrypto {
+  }
+
+  extension uuid-ossp {
+  }
+}
+
+namespace public {
+  model Users {
+    userId                         Uuid                         @id(map: "users_pkey") @default(sql`gen_random_uuid()`) @map("user_id")
+    phoneNumber                    String                       @unique(map: "users_phone_number_key") @map("phone_number")
+    supabaseUid                    Uuid                         @unique(map: "users_supabase_uid_key") @map("supabase_uid")
+    role                           pg.enum(UserRole)?
+    preferredLang                  pg.enum(LanguageCode)        @default("EN") @map("preferred_lang")
+    isVerified                     Boolean                      @default(false) @map("is_verified")
+    accountStatus                  pg.enum(AccountStatus)       @default("ACTIVE") @map("account_status")
+    pushEnabled                    Boolean                      @default(false) @map("push_enabled")
+    smsEnabled                     Boolean                      @default(false) @map("sms_enabled")
+    createdAt                      DateTime(storage: timestamp) @default(now()) @map("created_at")
+    auditLogs                      AuditLogs[]
+    disputeMessages                DisputeMessages[]
+    employerProfiles               EmployerProfiles?
+    fcmTokens                      FcmTokens[]
+    notifications                  Notifications[]
+    workerProfiles                 WorkerProfiles?
+    disputesRatings                DisputesRatings[]            @relation(name: "disputes_ratings_raised_by_id_fkey")
+    disputesRatingsDisputesRatings DisputesRatings[]            @relation(name: "disputes_ratings_target_user_id_fkey")
+    reports                        Reports[]                    @relation(name: "reports_reported_id_fkey")
+    reportsReports                 Reports[]                    @relation(name: "reports_reporter_id_fkey")
+
+    @@rls
+    @@map("users")
+  }
+
+  model EmployerProfiles {
+    employerId          Uuid                      @id(map: "employer_profiles_pkey") @map("employer_id")
+    businessOrName      String                    @map("business_or_name")
+    employerType        pg.enum(EmployerType)     @map("employer_type")
+    address             String
+    idProofUrl          String?                   @map("id_proof_url")
+    businessProofUrl    String?                   @map("business_proof_url")
+    trustBadgeStatus    pg.enum(TrustBadgeStatus) @default("PENDING") @map("trust_badge_status")
+    rejectionReason     String?                   @map("rejection_reason")
+    avgRating           Decimal                   @default(0) @map("avg_rating")
+    groupHiringRequests GroupHiringRequests[]
+    jobs                Jobs[]
+    wagePassbooks       WagePassbook[]
+    employer            Users                     @relation(fields: [employerId], references: [userId], map: "employer_profiles_employer_id_fkey")
+
+    @@rls
+    @@map("employer_profiles")
+  }
+
+  model Jobs {
+    jobId               Uuid                         @id(map: "jobs_pkey") @default(sql`gen_random_uuid()`) @map("job_id")
+    employerId          Uuid                         @map("employer_id")
+    title               String
+    description         String
+    skillRequired       String                       @map("skill_required")
+    wagePerDay          Decimal                      @map("wage_per_day")
+    workersNeeded       Int                          @map("workers_needed")
+    address             String
+    latitude            Float
+    longitude           Float
+    workDate            Date                         @map("work_date")
+    startTime           Time                         @map("start_time")
+    status              pg.enum(JobStatus)           @default("OPEN")
+    createdAt           DateTime(storage: timestamp) @default(now()) @map("created_at")
+    attendanceLogs      AttendanceLogs[]
+    disputesRatings     DisputesRatings[]
+    groupHiringRequests GroupHiringRequests[]
+    jobApplications     JobApplications[]
+    employer            EmployerProfiles             @relation(fields: [employerId], references: [employerId], map: "jobs_employer_id_fkey")
+
+    @@index([employerId], map: "idx_jobs_employer")
+    @@index([skillRequired], map: "idx_jobs_skill")
+    @@index([workDate, status], map: "idx_jobs_work_date_status")
+    @@check(expression: sql`(wage_per_day >= (1)::numeric)`, map: "jobs_wage_per_day_check")
+    @@check(expression: sql`(workers_needed >= 1)`, map: "jobs_workers_needed_check")
+    @@rls
+    @@map("jobs")
+  }
+
+  model WorkerProfiles {
+    workerId           Uuid                        @id(map: "worker_profiles_pkey") @map("worker_id")
+    fullName           String                      @map("full_name")
+    primarySkill       String                      @map("primary_skill")
+    experienceYears    Int                         @map("experience_years")
+    dailyWageRate      Decimal                     @map("daily_wage_rate")
+    photoUrl           String?                     @map("photo_url")
+    latitude           Float
+    longitude          Float
+    upiId              String?                     @map("upi_id")
+    qrToken            String                      @unique(map: "worker_profiles_qr_token_key") @map("qr_token")
+    avgRating          Decimal                     @default(0) @map("avg_rating")
+    availabilityStatus pg.enum(AvailabilityStatus) @default("AVAILABLE") @map("availability_status")
+    skillTags          String?[]                   @default([]) @map("skill_tags")
+    attendanceLogs     AttendanceLogs[]
+    jobApplications    JobApplications[]
+    toliMembers        ToliMembers[]
+    tolis              Tolis[]
+    wagePassbooks      WagePassbook[]
+    worker             Users                       @relation(fields: [workerId], references: [userId], map: "worker_profiles_worker_id_fkey")
+
+    @@check(expression: sql`(daily_wage_rate >= (1)::numeric)`, map: "worker_profiles_daily_wage_rate_check")
+    @@rls
+    @@map("worker_profiles")
+  }
+
+  model AttendanceLogs {
+    attendanceId       Uuid                          @id(map: "attendance_logs_pkey") @default(sql`gen_random_uuid()`) @map("attendance_id")
+    jobId              Uuid                          @map("job_id")
+    workerId           Uuid                          @map("worker_id")
+    morningOtpHash     String?                       @map("morning_otp_hash")
+    eveningOtpHash     String?                       @map("evening_otp_hash")
+    morningOtpAttempts Int                           @default(0) @map("morning_otp_attempts")
+    eveningOtpAttempts Int                           @default(0) @map("evening_otp_attempts")
+    otpExpiresAt       DateTime(storage: timestamp)? @map("otp_expires_at")
+    checkInTime        DateTime(storage: timestamp)? @map("check_in_time")
+    checkOutTime       DateTime(storage: timestamp)? @map("check_out_time")
+    status             pg.enum(AttendanceStatus)     @default("PENDING")
+    disputesRatings    DisputesRatings[]
+    wagePassbooks      WagePassbook[]
+    job                Jobs                          @relation(fields: [jobId], references: [jobId], map: "attendance_logs_job_id_fkey", index: "uq_attendance_job_worker")
+    worker             WorkerProfiles                @relation(fields: [workerId], references: [workerId], map: "attendance_logs_worker_id_fkey")
+
+    @@unique([jobId, workerId], map: "uq_attendance_job_worker")
+    @@index([workerId], map: "idx_attendance_worker")
+    @@check(expression: sql`((evening_otp_attempts >= 0) AND (evening_otp_attempts <= 3))`, map: "attendance_logs_evening_otp_attempts_check")
+    @@check(expression: sql`((morning_otp_attempts >= 0) AND (morning_otp_attempts <= 3))`, map: "attendance_logs_morning_otp_attempts_check")
+    @@rls
+    @@map("attendance_logs")
+  }
+
+  model AuditLogs {
+    auditLogId Uuid                         @id(map: "audit_logs_pkey") @default(sql`gen_random_uuid()`) @map("audit_log_id")
+    actorId    Uuid                         @map("actor_id")
+    action     String
+    targetId   Uuid                         @map("target_id")
+    reason     String?
+    createdAt  DateTime(storage: timestamp) @default(now()) @map("created_at")
+    actor      Users                        @relation(fields: [actorId], references: [userId], map: "audit_logs_actor_id_fkey", index: false)
+
+    @@rls
+    @@map("audit_logs")
+  }
+
+  model WagePassbook {
+    ledgerId         Uuid                         @id(map: "wage_passbook_pkey") @default(sql`gen_random_uuid()`) @map("ledger_id")
+    attendanceId     Uuid                         @map("attendance_id")
+    workerId         Uuid                         @map("worker_id")
+    employerId       Uuid                         @map("employer_id")
+    amountInr        Decimal                      @map("amount_inr")
+    paymentMode      pg.enum(PaymentMode)         @map("payment_mode")
+    paymentStatus    pg.enum(PaymentStatus)       @default("PENDING_CONFIRMATION") @map("payment_status")
+    upiRefNo         String?                      @map("upi_ref_no")
+    note             String?
+    correctsLedgerId Uuid?                        @map("corrects_ledger_id")
+    recordedAt       DateTime(storage: timestamp) @default(now()) @map("recorded_at")
+    disputesRatings  DisputesRatings[]
+    attendance       AttendanceLogs               @relation(fields: [attendanceId], references: [attendanceId], map: "wage_passbook_attendance_id_fkey", index: false)
+    correctsLedger   WagePassbook?                @relation(name: "wage_passbook_corrects_ledger_id_fkey", fields: [correctsLedgerId], references: [ledgerId], map: "wage_passbook_corrects_ledger_id_fkey", index: false)
+    wagePassbooks    WagePassbook[]               @relation(name: "wage_passbook_corrects_ledger_id_fkey")
+    employer         EmployerProfiles             @relation(fields: [employerId], references: [employerId], map: "wage_passbook_employer_id_fkey", index: false)
+    worker           WorkerProfiles               @relation(fields: [workerId], references: [workerId], map: "wage_passbook_worker_id_fkey", index: "idx_wage_worker_recorded")
+
+    @@index([workerId, sort(recordedAt, Desc)], map: "idx_wage_worker_recorded")
+    @@check(expression: sql`(amount_inr >= (1)::numeric)`, map: "wage_passbook_amount_inr_check")
+    @@rls
+    @@map("wage_passbook")
+  }
+
+  model DisputesRatings {
+    recordId         Uuid                         @id(map: "disputes_ratings_pkey") @default(sql`gen_random_uuid()`) @map("record_id")
+    recordType       pg.enum(RecordType)          @map("record_type")
+    jobId            Uuid                         @map("job_id")
+    attendanceId     Uuid?                        @map("attendance_id")
+    ledgerId         Uuid?                        @map("ledger_id")
+    raisedById       Uuid                         @map("raised_by_id")
+    targetUserId     Uuid                         @map("target_user_id")
+    ratingScore      Int?                         @map("rating_score")
+    ratingTags       String?[]                    @default([]) @map("rating_tags")
+    comment          String?
+    disputeReason    String?                      @map("dispute_reason")
+    resolutionStatus pg.enum(ResolutionStatus)    @default("OPEN") @map("resolution_status")
+    adminNotes       String?                      @map("admin_notes")
+    createdAt        DateTime(storage: timestamp) @default(now()) @map("created_at")
+    disputeMessages  DisputeMessages[]
+    attendance       AttendanceLogs?              @relation(fields: [attendanceId], references: [attendanceId], map: "disputes_ratings_attendance_id_fkey", index: false)
+    job              Jobs                         @relation(fields: [jobId], references: [jobId], map: "disputes_ratings_job_id_fkey", index: "uq_job_rater_target_record")
+    ledger           WagePassbook?                @relation(fields: [ledgerId], references: [ledgerId], map: "disputes_ratings_ledger_id_fkey", index: false)
+    raisedBy         Users                        @relation(name: "disputes_ratings_raised_by_id_fkey", fields: [raisedById], references: [userId], map: "disputes_ratings_raised_by_id_fkey", index: false)
+    targetUser       Users                        @relation(name: "disputes_ratings_target_user_id_fkey", fields: [targetUserId], references: [userId], map: "disputes_ratings_target_user_id_fkey", index: "idx_disputes_target_status")
+
+    @@unique([jobId, raisedById, targetUserId, recordType], map: "uq_job_rater_target_record")
+    @@index([targetUserId, resolutionStatus], map: "idx_disputes_target_status")
+    @@check(expression: sql`((rating_score >= 1) AND (rating_score <= 5))`, map: "disputes_ratings_rating_score_check")
+    @@check(expression: sql`(((record_type = 'RATING'::record_type) AND (rating_score IS NOT NULL)) OR ((record_type = 'DISPUTE'::record_type) AND (dispute_reason IS NOT NULL)))`, map: "rating_or_dispute_fields")
+    @@rls
+    @@map("disputes_ratings")
+  }
+
+  model DisputeMessages {
+    disputeMessageId Uuid                         @id(map: "dispute_messages_pkey") @default(sql`gen_random_uuid()`) @map("dispute_message_id")
+    disputeId        Uuid                         @map("dispute_id")
+    senderId         Uuid                         @map("sender_id")
+    message          String?
+    photoPath        String?                      @map("photo_path")
+    createdAt        DateTime(storage: timestamp) @default(now()) @map("created_at")
+    dispute          DisputesRatings              @relation(fields: [disputeId], references: [recordId], map: "dispute_messages_dispute_id_fkey", index: false)
+    sender           Users                        @relation(fields: [senderId], references: [userId], map: "dispute_messages_sender_id_fkey", index: false)
+
+    @@check(expression: sql`((NULLIF(btrim(message), ''::text) IS NOT NULL) OR (NULLIF(btrim(photo_path), ''::text) IS NOT NULL))`, map: "dispute_message_has_content")
+    @@rls
+    @@map("dispute_messages")
+  }
+
+  model FcmTokens {
+    tokenId   Uuid                         @id(map: "fcm_tokens_pkey") @default(sql`gen_random_uuid()`) @map("token_id")
+    userId    Uuid                         @map("user_id")
+    token     String                       @unique(map: "fcm_tokens_token_key")
+    createdAt DateTime(storage: timestamp) @default(now()) @map("created_at")
+    user      Users                        @relation(fields: [userId], references: [userId], map: "fcm_tokens_user_id_fkey")
+
+    @@index([userId], map: "idx_fcm_tokens_user")
+    @@rls
+    @@map("fcm_tokens")
+  }
+
+  model Tolis {
+    toliId              Uuid                         @id(map: "tolis_pkey") @default(sql`gen_random_uuid()`) @map("toli_id")
+    toliName            String                       @map("toli_name")
+    leaderWorkerId      Uuid                         @map("leader_worker_id")
+    primarySkill        String                       @map("primary_skill")
+    description         String?
+    latitude            Float
+    longitude           Float
+    memberLimit         Int?                         @map("member_limit")
+    status              pg.enum(ToliStatus)          @default("ACTIVE")
+    createdAt           DateTime(storage: timestamp) @default(now()) @map("created_at")
+    area                String?
+    groupHiringRequests GroupHiringRequests[]
+    jobApplications     JobApplications[]
+    toliMembers         ToliMembers[]
+    leaderWorker        WorkerProfiles               @relation(fields: [leaderWorkerId], references: [workerId], map: "tolis_leader_worker_id_fkey", index: false)
+
+    @@check(expression: sql`((member_limit IS NULL) OR (member_limit >= 1))`, map: "tolis_member_limit_check")
+    @@rls
+    @@map("tolis")
+  }
+
+  model GroupHiringRequests {
+    groupRequestId  Uuid                         @id(map: "group_hiring_requests_pkey") @default(sql`gen_random_uuid()`) @map("group_request_id")
+    toliId          Uuid                         @map("toli_id")
+    employerId      Uuid                         @map("employer_id")
+    jobId           Uuid                         @map("job_id")
+    workersRequired Int                          @map("workers_required")
+    requestStatus   pg.enum(GroupRequestStatus)  @default("PENDING") @map("request_status")
+    createdAt       DateTime(storage: timestamp) @default(now()) @map("created_at")
+    employer        EmployerProfiles             @relation(fields: [employerId], references: [employerId], map: "group_hiring_requests_employer_id_fkey", index: false)
+    job             Jobs                         @relation(fields: [jobId], references: [jobId], map: "group_hiring_requests_job_id_fkey", index: false)
+    toli            Tolis                        @relation(fields: [toliId], references: [toliId], map: "group_hiring_requests_toli_id_fkey")
+
+    @@index([toliId], map: "idx_group_requests_toli")
+    @@check(expression: sql`(workers_required >= 1)`, map: "group_hiring_requests_workers_required_check")
+    @@rls
+    @@map("group_hiring_requests")
+  }
+
+  model JobApplications {
+    applicationId Uuid                         @id(map: "job_applications_pkey") @default(sql`gen_random_uuid()`) @map("application_id")
+    jobId         Uuid                         @map("job_id")
+    workerId      Uuid                         @map("worker_id")
+    toliId        Uuid?                        @map("toli_id")
+    status        pg.enum(ApplicationStatus)   @default("APPLIED")
+    appliedAt     DateTime(storage: timestamp) @default(now()) @map("applied_at")
+    job           Jobs                         @relation(fields: [jobId], references: [jobId], map: "job_applications_job_id_fkey", index: "uq_job_worker_application")
+    toli          Tolis?                       @relation(fields: [toliId], references: [toliId], map: "job_applications_toli_id_fkey", index: false)
+    worker        WorkerProfiles               @relation(fields: [workerId], references: [workerId], map: "job_applications_worker_id_fkey")
+
+    @@unique([jobId, workerId], map: "uq_job_worker_application")
+    @@index([jobId, status], map: "idx_applications_job_status")
+    @@index([workerId], map: "idx_applications_worker")
+    @@rls
+    @@map("job_applications")
+  }
+
+  model Notifications {
+    notificationId Uuid                         @id(map: "notifications_pkey") @default(sql`gen_random_uuid()`) @map("notification_id")
+    userId         Uuid                         @map("user_id")
+    message        String
+    channel        pg.enum(NotificationChannel)
+    deliveryStatus String                       @map("delivery_status")
+    isRead         Boolean                      @default(false) @map("is_read")
+    createdAt      DateTime(storage: timestamp) @default(now()) @map("created_at")
+    user           Users                        @relation(fields: [userId], references: [userId], map: "notifications_user_id_fkey", index: "idx_notifications_user_read")
+
+    @@index([userId, isRead], map: "idx_notifications_user_read")
+    @@rls
+    @@map("notifications")
+  }
+
+  model Reports {
+    reportId   Uuid                          @id(map: "reports_pkey") @default(sql`gen_random_uuid()`) @map("report_id")
+    reporterId Uuid                          @map("reporter_id")
+    reportedId Uuid                          @map("reported_id")
+    reason     String
+    details    String?
+    resolvedAt DateTime(storage: timestamp)? @map("resolved_at")
+    createdAt  DateTime(storage: timestamp)  @default(now()) @map("created_at")
+    reported   Users                         @relation(name: "reports_reported_id_fkey", fields: [reportedId], references: [userId], map: "reports_reported_id_fkey", index: false)
+    reporter   Users                         @relation(name: "reports_reporter_id_fkey", fields: [reporterId], references: [userId], map: "reports_reporter_id_fkey", index: false)
+
+    @@rls
+    @@map("reports")
+  }
+
+  model ToliMembers {
+    toliMemberId     Uuid                          @id(map: "toli_members_pkey") @default(sql`gen_random_uuid()`) @map("toli_member_id")
+    toliId           Uuid                          @map("toli_id")
+    workerId         Uuid                          @map("worker_id")
+    membershipStatus pg.enum(MembershipStatus)     @default("PENDING") @map("membership_status")
+    joinedAt         DateTime(storage: timestamp)? @map("joined_at")
+    toli             Tolis                         @relation(fields: [toliId], references: [toliId], map: "toli_members_toli_id_fkey", index: "uq_toli_member")
+    worker           WorkerProfiles                @relation(fields: [workerId], references: [workerId], map: "toli_members_worker_id_fkey")
+
+    @@unique([toliId, workerId], map: "uq_toli_member")
+    @@index([workerId], map: "idx_toli_members_worker")
+    @@rls
+    @@map("toli_members")
+  }
+
+  native_enum AccountStatus {
+    ACTIVE = "ACTIVE"
+    DISABLED = "DISABLED"
+    @@map("account_status")
+  }
+
+  native_enum ApplicationStatus {
+    APPLIED = "APPLIED"
+    OFFERED = "OFFERED"
+    DECLINED = "DECLINED"
+    ACCEPTED = "ACCEPTED"
+    REJECTED = "REJECTED"
+    WITHDRAWN = "WITHDRAWN"
+    @@map("application_status")
+  }
+
+  native_enum AttendanceStatus {
+    PENDING = "PENDING"
+    CHECKED_IN = "CHECKED_IN"
+    COMPLETED = "COMPLETED"
+    @@map("attendance_status")
+  }
+
+  native_enum AvailabilityStatus {
+    AVAILABLE = "AVAILABLE"
+    BUSY = "BUSY"
+    UNAVAILABLE = "UNAVAILABLE"
+    @@map("availability_status")
+  }
+
+  native_enum EmployerType {
+    HOUSEHOLD = "HOUSEHOLD"
+    CONTRACTOR = "CONTRACTOR"
+    INDUSTRY = "INDUSTRY"
+    @@map("employer_type")
+  }
+
+  native_enum GroupRequestStatus {
+    PENDING = "PENDING"
+    ACCEPTED = "ACCEPTED"
+    REJECTED = "REJECTED"
+    @@map("group_request_status")
+  }
+
+  native_enum JobStatus {
+    OPEN = "OPEN"
+    FILLED = "FILLED"
+    CLOSED = "CLOSED"
+    COMPLETED = "COMPLETED"
+    CANCELLED = "CANCELLED"
+    @@map("job_status")
+  }
+
+  native_enum LanguageCode {
+    EN = "EN"
+    HI = "HI"
+    MR = "MR"
+    @@map("language_code")
+  }
+
+  native_enum MembershipStatus {
+    PENDING = "PENDING"
+    ACTIVE = "ACTIVE"
+    REMOVED = "REMOVED"
+    @@map("membership_status")
+  }
+
+  native_enum NotificationChannel {
+    PUSH = "PUSH"
+    SMS = "SMS"
+    @@map("notification_channel")
+  }
+
+  native_enum PaymentMode {
+    UPI = "UPI"
+    CASH = "CASH"
+    @@map("payment_mode")
+  }
+
+  native_enum PaymentStatus {
+    PENDING_CONFIRMATION = "PENDING_CONFIRMATION"
+    CONFIRMED = "CONFIRMED"
+    DISPUTED = "DISPUTED"
+    @@map("payment_status")
+  }
+
+  native_enum RecordType {
+    RATING = "RATING"
+    DISPUTE = "DISPUTE"
+    @@map("record_type")
+  }
+
+  native_enum ResolutionStatus {
+    OPEN = "OPEN"
+    UNDER_REVIEW = "UNDER_REVIEW"
+    RESOLVED = "RESOLVED"
+    REJECTED = "REJECTED"
+    @@map("resolution_status")
+  }
+
+  native_enum ToliStatus {
+    ACTIVE = "ACTIVE"
+    INACTIVE = "INACTIVE"
+    @@map("toli_status")
+  }
+
+  native_enum TrustBadgeStatus {
+    PENDING = "PENDING"
+    VERIFIED = "VERIFIED"
+    REJECTED = "REJECTED"
+    @@map("trust_badge_status")
+  }
+
+  native_enum UserRole {
+    WORKER = "WORKER"
+    EMPLOYER = "EMPLOYER"
+    ADMIN = "ADMIN"
+    @@map("user_role")
+  }
+}
+
+namespace vault {
+  extension supabase_vault {
+  }
+}
